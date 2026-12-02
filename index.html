@@ -87,7 +87,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .row6{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);opacity:0;animation:fade 1s 1s forwards}
 .facts6{display:flex;list-style:none;margin:0;padding:0;gap:var(--s3)}
 .acts6{display:flex;gap:var(--s2)}
-.acts6 a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border-radius:999px;text-decoration:none}
+.acts6 a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border-radius:999px;text-decoration:none;white-space:nowrap}
+@media(max-width:359px){.acts6 a{padding:0 var(--s2);letter-spacing:.04em}}
 .acts6 .b1{background:var(--ink);color:var(--bg)}.acts6 .b2{box-shadow:inset 0 0 0 1.5px currentColor}
 .acts6 a:hover{background:var(--acc);color:#121212;box-shadow:none}
 .acts6 a:focus-visible,.hcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -261,12 +262,12 @@ body>section:not(.hero){z-index:1}
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><i class="sep" aria-hidden="true"></i><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
+<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><i class="sep" aria-hidden="true"></i><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="https://wa.me/34689678247?text=Hola%2C%20Jos%C3%A9%20Mar%C3%ADa.%20He%20visto%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a></header>
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
 <div class="hin"><p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
-<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>De Sevilla, en remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></div></section>
+<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>Sevilla, remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos destacados</a><a class="b2" href="#contacto">Contacto</a></div></div></div></section>
 <div class="hsp" aria-hidden="true"></div>
 
 <section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Wireframes, prototipos y componentes responsive en Figma, pensados desde el principio para llevarse a HTML y CSS.</p></section>
