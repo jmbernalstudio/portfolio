@@ -309,7 +309,7 @@ document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><b
 const EDX=['Bootcamp intensivo de diseño UX/UI y de producto, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020. Nota media de 9,0 sobre 10.'];
 document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b><em>${e(s.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
 document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(build,750)}));
-const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<span>Proyectos Frontend para</span>'+LI.clients.map(c=>`<span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i> ${c}</span>`).join('')).join('');
+const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<span>Proyectos Frontend para</span>'+LI.clients.map(c=>`<span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"/></svg></i> ${c}</span>`).join('')).join('');
 document.getElementById('li').href=C.linkedin;document.getElementById('be').href=J.behance;
 
 // reveal
