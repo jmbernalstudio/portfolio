@@ -262,7 +262,7 @@ body>section:not(.hero){z-index:1}
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><i class="sep" aria-hidden="true"></i><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="https://wa.me/34689678247?text=Hola%2C%20Jos%C3%A9%20Mar%C3%ADa.%20He%20visto%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a></header>
+<header><a id="logo" href="./" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><i class="sep" aria-hidden="true"></i><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="https://wa.me/34689678247?text=Hola%2C%20Jos%C3%A9%20Mar%C3%ADa.%20He%20visto%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a></header>
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
@@ -286,7 +286,7 @@ body>section:not(.hero){z-index:1}
 
 <script src="shared/data.js"></script>
 <script src="shared/mix.js"></script>
-<script src="shared/case.js"></script>
+<script src="shared/case.js"></script><script src="shared/top.js"></script>
 <script>
 {
 const J=window.JM,e=J.esc,C=J.cv,root=document.documentElement;
@@ -294,6 +294,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
 let INK,BG,ACC,DARK;
 const paint=()=>{INK=css('--ink');BG=css('--bg');ACC=css('--acc');DARK=css('--dark');document.getElementById('logo').innerHTML=J.svg('#fff')};paint();
+document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();try{history.replaceState(null,'','./')}catch(x){}scrollTo({top:0,behavior:'instant'})});
 
 const LI={
  lead:'Soy UX/UI Designer y vengo del desarrollo Frontend. Diseño interfaces web y de producto sabiendo cómo se construyen.',
