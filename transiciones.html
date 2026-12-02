@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Transiciones · José María Bernal</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1ECE3;--ink:#121212;--acc:#FF2D20;--f:"Manrope",system-ui,sans-serif;--t2:112px;--l2:112px;--t6:12px;--l6:16px;--side:48px;--ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.25,1,.5,1)}
+@media(max-width:1099px){:root{--t2:80px;--l2:80px}}
+@media(max-width:760px){:root{--t2:48px;--l2:48px;--side:32px}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#121212}
+body{font:400 16px/24px var(--f);-webkit-font-smoothing:antialiased}
+.m{font:800 var(--t6)/var(--l6) var(--f);letter-spacing:.1em;text-transform:uppercase}
+.pg{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:48px;padding:128px var(--side) 128px;will-change:transform,opacity}
+.pg[hidden]{display:none}
+.pg h1{margin:0;font-weight:800;font-size:var(--t2);line-height:var(--l2);letter-spacing:-.055em;max-width:13ch}
+.a{background:var(--bg);color:var(--ink)}.a h1 em{font-style:normal;color:var(--acc)}
+.b{background:#121212;color:#F1ECE3}
+.go{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px}
+.a .go{background:var(--ink);color:var(--bg)}.b .go{box-shadow:inset 0 0 0 1.5px currentColor}
+.go svg{width:16px;height:16px}
+.go:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.cards{display:flex;gap:16px;overflow:hidden}
+.cards img{width:min(28vw,360px);aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none}
+@media(max-width:760px){.cards img{width:56vw}}
+.nav{position:fixed;top:16px;left:0;right:0;margin:0 auto;width:max-content;z-index:50;display:flex;align-items:center;gap:32px;padding:8px 24px;border-radius:999px;color:#F1ECE3;background:rgb(18 18 18 / .8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .24),inset 0 0 0 1px rgb(255 255 255 / .1)}
+.nav svg{width:32px;height:16px;display:block}.nav span{min-height:40px;display:inline-flex;align-items:center}
+.ov{position:fixed;inset:0;z-index:100;pointer-events:none}
+.vp{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;max-width:calc(100vw - 32px);border-radius:28px;color:#F1ECE3;background:rgb(18 18 18 / .8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .24),inset 0 0 0 1px rgb(255 255 255 / .1),0 16px 40px -16px rgb(0 0 0 / .6)}
+.vp button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;font:800 12px/16px var(--f);white-space:nowrap}
+.vp button[aria-pressed="true"]{background:var(--acc);color:#121212}
+.vp button span{opacity:.75}
+.vp .rp{box-shadow:inset 0 0 0 1.5px currentColor}
+@media(max-width:1100px){.vp button span{display:none}.vp button{padding:0 12px}}
+@media(max-width:760px){.pg{padding-bottom:calc(var(--vph,200px) + 32px)}}
+</style>
+</head>
+<body>
+<div class="nav m" aria-hidden="true"><i id="lg"></i><span>Proyectos</span><span>Sobre mí</span></div>
+<section class="pg a" id="pa"><p class="m">Prueba de transiciones</p><h1>Mi nombre es José María y diseño <em>productos.</em></h1><button class="go m" data-to="pb" type="button">Ver proyectos destacados<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg></button></section>
+<section class="pg b" id="pb" hidden><p class="m">Proyectos</p><h1>Proyectos</h1><div class="cards" id="cards"></div><button class="go m" data-to="pa" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>Volver al inicio</button></section>
+<div class="ov" id="ov" aria-hidden="true"></div>
+<nav class="vp" id="vp" aria-label="Versiones de transición"></nav>
+<script src="shared/data.js"></script>
+<script>
+(()=>{const J=window.JM,ov=document.getElementById('ov'),ACC='#FF2D20',DK='#121212';
+document.getElementById('lg').innerHTML=J.svg('currentColor');
+document.getElementById('cards').innerHTML=J.order.map(k=>`<img src="img/${J.P[k].cover}.webp" alt="">`).join('');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const names=['Telón rojo','Hilo que abre','Cápsula','Círculo desde el clic','Persianas','Tarjeta','Fundido y subida','Logo','Nombre de la página','Diagonal'];
+let V=+(new URLSearchParams(location.search).get('v')||1),busy=false;
+const vp=document.getElementById('vp');
+vp.innerHTML=names.map((n,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${i+1===V}">${i+1}<span>${n}</span></button>`).join('')+'<button type="button" class="rp" data-rp>Ver al abrir</button>';
+const fit=()=>document.documentElement.style.setProperty('--vph',vp.offsetHeight+'px');fit();addEventListener('resize',fit);
+vp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rp){intro();return}V=+b.dataset.v;vp.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));history.replaceState(null,'','?v='+V);intro()});
+const A=(el,k,o)=>el.animate(k,{fill:'both',...o}).finished;
+const el=(css,html='')=>{const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;'+css;d.innerHTML=html;ov.appendChild(d);return d};
+const clear=()=>{ov.innerHTML=''};
+const show=(to)=>{document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!==to)};
+const cur=()=>document.querySelector('.pg:not([hidden])');
+const W=()=>innerWidth,H=()=>innerHeight;
+// each version: cover(pt) hides the screen, reveal(pt,to) shows the new one; or swap(from,to,pt) does both
+const T={
+ 1:{cover:async()=>{const p=el(`background:${ACC};transform:translateY(100%)`);await A(p,[{transform:'translateY(100%)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.65,0,.35,1)'})},
+    reveal:async()=>{const p=ov.lastChild||el(`background:${ACC}`);await A(p,[{transform:'none'},{transform:'translateY(-100%)'}],{duration:560,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 2:{cover:async()=>{const t=el(`background:${DK};clip-path:inset(50% 0 50% 0)`),l=el(`background:${ACC};height:4px;top:50%;bottom:auto;margin-top:-2px;transform-origin:0 50%;transform:scaleX(0)`);
+     await A(l,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,easing:'cubic-bezier(.65,0,.35,1)'});
+     await A(t,[{clipPath:'inset(50% 0 50% 0)'},{clipPath:'inset(0% 0 0% 0)'}],{duration:440,easing:'cubic-bezier(.65,0,.35,1)'})},
+    reveal:async()=>{let [t,l]=ov.children;if(!t){t=el(`background:${DK}`);l=el(`background:${ACC};height:4px;top:50%;bottom:auto;margin-top:-2px;transform-origin:100% 50%`)}l.style.transformOrigin='100% 50%';
+     await A(t,[{clipPath:'inset(0% 0 0% 0)'},{clipPath:'inset(50% 0 50% 0)'}],{duration:480,easing:'cubic-bezier(.65,0,.35,1)'});
+     await A(l,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:360,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 3:{cover:async()=>{const n=document.querySelector('.nav').getBoundingClientRect(),c=`inset(${n.top}px ${W()-n.right}px ${H()-n.bottom}px ${n.left}px round 999px)`;const p=el(`background:${DK}`);
+     await A(p,[{clipPath:c},{clipPath:'inset(0 0 0 0 round 0px)'}],{duration:620,easing:'cubic-bezier(.65,0,.35,1)'})},
+    reveal:async()=>{const n=document.querySelector('.nav').getBoundingClientRect(),c=`inset(${n.top}px ${W()-n.right}px ${H()-n.bottom}px ${n.left}px round 999px)`;const p=ov.lastChild||el(`background:${DK}`);
+     await A(p,[{clipPath:'inset(0 0 0 0 round 0px)'},{clipPath:c,opacity:1},],{duration:620,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 4:{cover:async(pt)=>{const r=Math.hypot(Math.max(pt.x,W()-pt.x),Math.max(pt.y,H()-pt.y));const p=el(`background:${ACC}`);
+     await A(p,[{clipPath:`circle(0px at ${pt.x}px ${pt.y}px)`},{clipPath:`circle(${r}px at ${pt.x}px ${pt.y}px)`}],{duration:560,easing:'cubic-bezier(.65,0,.35,1)'})},
+    reveal:async(pt)=>{const r=Math.hypot(W(),H());const p=ov.lastChild||el(`background:${ACC}`);
+     await A(p,[{clipPath:`circle(${r}px at 50% 50%)`},{clipPath:`circle(0px at 50% 50%)`}],{duration:520,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 5:{cover:async()=>{const n=W()<760?4:6,bs=[];for(let i=0;i<n;i++)bs.push(el(`left:${i*100/n}%;right:auto;width:${100/n+.2}%;background:${i%2?DK:ACC};transform-origin:50% 100%;transform:scaleY(0)`));
+     await Promise.all(bs.map((b,i)=>A(b,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:460,delay:i*50,easing:'cubic-bezier(.65,0,.35,1)'})))},
+    reveal:async()=>{let bs=[...ov.children];if(!bs.length){const n=W()<760?4:6;for(let i=0;i<n;i++)bs.push(el(`left:${i*100/n}%;right:auto;width:${100/n+.2}%;background:${i%2?DK:ACC}`))}
+     await Promise.all(bs.map((b,i)=>{b.style.transformOrigin='50% 0';return A(b,[{transform:'scaleY(1)'},{transform:'scaleY(0)'}],{duration:460,delay:i*50,easing:'cubic-bezier(.65,0,.35,1)'})}))}},
+ 6:{swap:async(from,to)=>{to.hidden=false;to.style.zIndex=2;from.style.zIndex=1;
+     await Promise.all([A(from,[{transform:'none',borderRadius:'0px',filter:'brightness(1)'},{transform:'translateX(-12%) scale(.92)',borderRadius:'24px',filter:'brightness(.6)'}],{duration:640,easing:'cubic-bezier(.32,.72,0,1)'}),
+      A(to,[{transform:'translateX(100%)'},{transform:'none'}],{duration:640,easing:'cubic-bezier(.32,.72,0,1)'})]);from.hidden=true;[from,to].forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.style.zIndex=''})},
+    reveal:async(pt,to)=>{await A(to,[{transform:'translateY(40px) scale(.96)',opacity:0,borderRadius:'24px'},{transform:'none',opacity:1,borderRadius:'0px'}],{duration:640,easing:'cubic-bezier(.32,.72,0,1)'});to.getAnimations().forEach(a=>a.cancel())}},
+ 7:{swap:async(from,to)=>{await A(from,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],{duration:260,easing:'cubic-bezier(.4,0,1,1)'});from.hidden=true;from.getAnimations().forEach(a=>a.cancel());to.hidden=false;
+     await T[7].reveal(null,to)},
+    reveal:async(pt,to)=>{const k=[...to.children];await Promise.all(k.map((c,i)=>A(c,[{opacity:0,transform:'translateY(32px)'},{opacity:1,transform:'none'}],{duration:520,delay:i*70,easing:'cubic-bezier(.25,1,.5,1)'})));k.forEach(c=>c.getAnimations().forEach(a=>a.cancel()))}},
+ 8:{cover:async()=>{const p=el(`background:${DK};display:grid;place-items:center;color:#F1ECE3;transform:translateY(100%)`,`<div style="width:min(40vw,240px)">${J.svg('currentColor')}</div>`);const g=p.firstChild;
+     await A(p,[{transform:'translateY(100%)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.65,0,.35,1)'});await A(g,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.25,1,.5,1)'})},
+    reveal:async()=>{let p=ov.lastChild;if(!p){p=el(`background:${DK};display:grid;place-items:center;color:#F1ECE3`,`<div style="width:min(40vw,240px)">${J.svg('currentColor')}</div>`);await A(p.firstChild,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.25,1,.5,1)'})}
+     await A(p.firstChild,[{transform:'none',opacity:1},{transform:'translateY(-40px)',opacity:0}],{duration:260,easing:'cubic-bezier(.4,0,1,1)'});await A(p,[{transform:'none'},{transform:'translateY(-100%)'}],{duration:520,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 9:{cover:async(pt,to)=>{const name=to.id==='pb'?'Proyectos':'Inicio';const p=el(`background:${ACC};color:#121212;display:flex;align-items:flex-end;padding:0 var(--side) 64px;overflow:hidden;transform:translateY(100%)`,`<div style="font:800 var(--t2)/var(--l2) var(--f);letter-spacing:-.055em;overflow:hidden">${[...name].map(c=>`<span style="display:inline-block;transform:translateY(100%)">${c}</span>`).join('')}</div>`);
+     await A(p,[{transform:'translateY(100%)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.65,0,.35,1)'});await Promise.all([...p.querySelectorAll('span')].map((s,i)=>A(s,[{transform:'translateY(100%)'},{transform:'none'}],{duration:420,delay:i*30,easing:'cubic-bezier(.25,1,.5,1)'})))},
+    reveal:async(pt,to)=>{let p=ov.lastChild;if(!p){await T[9].cover(pt,to);p=ov.lastChild}await A(p,[{transform:'none'},{transform:'translateY(-100%)'}],{duration:560,delay:120,easing:'cubic-bezier(.65,0,.35,1)'})}},
+ 10:{cover:async()=>{const p=el(`inset:-20% -40%;background:${ACC};transform:translateX(110%) skewX(-20deg)`);ov.appendChild(el(`inset:-20% -40%;background:${DK};transform:translateX(110%) skewX(-20deg)`));
+     await Promise.all([A(p,[{transform:'translateX(110%) skewX(-20deg)'},{transform:'translateX(0) skewX(-20deg)'}],{duration:560,easing:'cubic-bezier(.65,0,.35,1)'}),A(ov.lastChild,[{transform:'translateX(110%) skewX(-20deg)'},{transform:'translateX(0) skewX(-20deg)'}],{duration:560,delay:90,easing:'cubic-bezier(.65,0,.35,1)'})])},
+    reveal:async()=>{let ps=[...ov.children];if(!ps.length){ps=[el(`inset:-20% -40%;background:${ACC};transform:skewX(-20deg)`),el(`inset:-20% -40%;background:${DK};transform:skewX(-20deg)`)]}
+     await Promise.all(ps.reverse().map((p,i)=>A(p,[{transform:'translateX(0) skewX(-20deg)'},{transform:'translateX(-120%) skewX(-20deg)'}],{duration:560,delay:i*90,easing:'cubic-bezier(.65,0,.35,1)'})))}}
+};
+async function go(to,pt){if(busy)return;busy=true;const from=cur(),t=document.getElementById(to);
+ if(still){show(to);busy=false;return}
+ const v=T[V];try{if(v.swap)await v.swap(from,t,pt);else{await v.cover(pt,t);show(to);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await v.reveal(pt,t)}}finally{clear();busy=false}}
+// page open: the screen starts covered and the reveal half plays
+async function intro(){if(busy||still)return;busy=true;const t=cur();try{await T[V].reveal({x:W()/2,y:H()/2},t)}finally{clear();busy=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;const r=b.getBoundingClientRect();go(b.dataset.to,{x:r.left+r.width/2,y:r.top+r.height/2})});
+document.fonts.ready.then(()=>intro());
+})();
+</script>
+</body>
+</html>
