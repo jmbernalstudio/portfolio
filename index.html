@@ -182,11 +182,35 @@ html .cv-meta dd{font-weight:var(--w-strong)}
  .ct{padding-bottom:52svh}
  .ab .more,.ab .g{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}}
 @media(prefers-reduced-motion:reduce){.s6,.row6{animation:none;transform:none;opacity:1}.slot>span,.face6,.face6 img{transition:none}.pj h2 span{transform:none;opacity:1}.say h2 .w{opacity:1}.map .nd{opacity:1}}
+
+/* inspector */
+.ins{all:unset;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s1);min-height:40px;white-space:nowrap}
+.ins i{width:32px;height:16px;border-radius:99px;background:#555;position:relative;transition:background .3s}.ins i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.ins[aria-pressed=true] i{background:var(--acc)}.ins[aria-pressed=true] i::after{transform:translateX(16px)}
+.ins:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+@media(hover:none){.ins{display:none}}
+#ix{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
+.on-ins #ix{display:block}.on-ins,.on-ins *{cursor:crosshair}
+#ix .box{position:absolute;outline:1.5px solid #0D99FF;background:rgb(13 153 255 / .08)}
+#ix .pd{position:absolute;background:rgb(255 79 31 / .22)}
+#ix .tip{position:absolute;background:#121212;color:#F1ECE3;font:400 12px/16px ui-monospace,SFMono-Regular,Menlo,monospace;padding:var(--s1) var(--s2);border-radius:8px;white-space:pre;box-shadow:0 8px 24px -8px rgb(0 0 0 / .5)}
+#ix .tip b{color:#FF8A66;font-weight:400}
+/* easter egg: wireframe */
+.wf body,.wf section,.wf .dark,.wf .cream,.wf .cl{background:#fff!important;color:#121212!important}
+.wf *{box-shadow:none!important;text-shadow:none!important}
+.wf body *:not(header):not(header *):not(#thread):not(#thread *):not(#ix *):not(.toast){outline:1px dashed rgb(18 18 18 / .3);outline-offset:-1px}
+.wf img{object-position:-99999px 0;background:linear-gradient(to top right,transparent calc(50% - 1px),#121212 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#121212 50%,transparent calc(50% + 1px)) #fff;outline:1.5px solid #121212!important}
+.wf .face6,.wf .card6{background:#fff!important}
+.wf .s6 .slot,.wf .lead .k,.wf h2 em,.wf .say h2 .a,.wf .cl i{color:#121212!important}
+.wf #tp{stroke:#121212}.wf #th,.wf #ts{stroke-opacity:0}
+.toast{position:fixed;left:50%;bottom:var(--s3);transform:translate(-50%,24px);z-index:90;background:#121212;color:#F1ECE3;padding:var(--s2) var(--s3);border-radius:999px;opacity:0;transition:opacity .3s,transform .5s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
+<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a></nav><button class="ins m" type="button" aria-pressed="false">Inspeccionar <i aria-hidden="true"></i></button><a class="hcta m" href="#contacto">Hablemos</a></header>
+<div id="ix" aria-hidden="true"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="box"></div><div class="tip"></div></div><p class="toast m" role="status" aria-live="polite"></p>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer en Sevilla</h1>
 <p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces</span><span class="sl">productos</span><span class="sl">prototipos</span><span class="sl">componentes</span></span></span> en Sevilla.</p>
@@ -364,6 +388,28 @@ function frame(){const dh=document.documentElement.scrollHeight,end=Math.max(0,M
  addEventListener('scroll',()=>{if(card.classList.contains('on'))show(null,false)},{passive:true});}
 addEventListener('resize',()=>setTimeout(build,100));document.fonts.ready.then(()=>setTimeout(build,50));addEventListener('load',build);
 build();frame();
+
+// inspector
+{const t=document.querySelector('.ins'),ix=document.getElementById('ix'),box=ix.querySelector('.box'),tip=ix.querySelector('.tip'),pds=[...ix.querySelectorAll('.pd')];let on=false;
+ const S={8:'s1',16:'s2',24:'s3',32:'s4',48:'s6',64:'s8',96:'s12',128:'s16'},T={12:'t6',16:'t5',20:'t4'};
+ const tk=v=>{const n=Math.round(parseFloat(v));return n?(S[n]?`${n} <b>${S[n]}</b>`:`${n}`):'0'};
+ const hide=()=>{box.style.display=tip.style.display='none';pds.forEach(p=>p.style.display='none')};
+ t.addEventListener('click',()=>{on=!on;t.setAttribute('aria-pressed',on);document.documentElement.classList.toggle('on-ins',on);if(!on)hide()});
+ addEventListener('keydown',e=>{if(on&&e.key==='Escape')t.click()});
+ addEventListener('scroll',()=>{if(on)hide()},{passive:true});
+ addEventListener('pointermove',e=>{if(!on)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||el.closest('header')||el===document.body||el===document.documentElement){hide();return}
+  const r=el.getBoundingClientRect(),c=getComputedStyle(el);box.style.display=tip.style.display='block';Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  const p=['Top','Right','Bottom','Left'].map(s=>parseFloat(c['padding'+s]));
+  [[r.left,r.top,r.width,p[0]],[r.right-p[1],r.top,p[1],r.height],[r.left,r.bottom-p[2],r.width,p[2]],[r.left,r.top,p[3],r.height]].forEach((q,i)=>Object.assign(pds[i].style,{display:'block',left:q[0]+'px',top:q[1]+'px',width:q[2]+'px',height:q[3]+'px'}));
+  const fs=Math.round(parseFloat(c.fontSize)),lh=Math.round(parseFloat(c.lineHeight)),cls=typeof el.className==='string'&&el.className.trim()?'.'+el.className.trim().split(/\s+/)[0]:'';
+  tip.innerHTML=`${el.tagName.toLowerCase()}${cls}  ${Math.round(r.width)}×${Math.round(r.height)}\nletra    ${fs}${lh?'/'+lh:''}${T[fs]?' <b>'+T[fs]+'</b>':''} · ${c.fontWeight}\nrelleno  ${p.map(tk).join(' · ')}${c.display.includes('flex')||c.display.includes('grid')?'\nhueco    '+(c.gap==='normal'?'0':tk(c.gap)):''}${c.borderRadius!=='0px'?'\nradio    '+c.borderRadius:''}`;
+  const tw=tip.offsetWidth,th=tip.offsetHeight;let lx=r.left,ly=r.bottom+8;if(ly+th>innerHeight-8)ly=r.top-th-8;if(ly<88)ly=Math.min(innerHeight-th-8,Math.max(88,e.clientY+16));lx=Math.max(8,Math.min(innerWidth-tw-8,lx));tip.style.left=lx+'px';tip.style.top=ly+'px'})}
+// easter eggs
+{const toast=document.querySelector('.toast');let tm;const say=s=>{toast.textContent=s;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),3200)};
+ let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-2);
+  if(buf==='jm'){buf='';const on=document.documentElement.classList.toggle('wf');say(on?'Modo wireframe. Escribe jm otra vez para volver.':'De vuelta a la alta fidelidad.')}});
+ console.log('%c¿Inspeccionando el código? Ya somos dos.','font:800 20px/1.4 Manrope,sans-serif;color:#FF4F1F');
+ console.log('%cEsta web la he diseñado y maquetado yo, con espaciado en múltiplos de 8. Si buscas a alguien que diseñe y construya, hablemos: '+C.linkedin+'\nPista: escribe jm en la página.','font:400 14px/1.6 Manrope,sans-serif');}
 }
 </script>
 </body>
