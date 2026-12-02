@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jmbernalstudio.github.io/portfolio/sitemap.xml

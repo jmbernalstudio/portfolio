@@ -3,21 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>José María Bernal · UX/UI Designer</title>
-<meta name="description" content="UX/UI Designer con background en desarrollo Frontend, en Sevilla. Figma, prototipado y design systems, y también HTML, CSS y Angular.">
-<meta property="og:title" content="José María Bernal · UX/UI Designer">
-<meta property="og:description" content="UX/UI Designer con background en desarrollo Frontend, en Sevilla.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="img/w-front.webp">
+<title>José María Bernal · UX/UI Designer en Sevilla</title>
+<meta name="description" content="Portfolio de José María Bernal, UX/UI Designer en Sevilla con experiencia en desarrollo Frontend. Diseño de interfaces web y de producto en Figma: wireframes, prototipos y design systems.">
+<meta name="author" content="José María Bernal">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jmbernalstudio.github.io/portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="José María Bernal">
+<meta property="og:title" content="José María Bernal · UX/UI Designer en Sevilla">
+<meta property="og:description" content="UX/UI Designer con experiencia en desarrollo Frontend. Diseño interfaces web y de producto sabiendo cómo se construyen.">
+<meta property="og:url" content="https://jmbernalstudio.github.io/portfolio/">
+<meta property="og:image" content="https://jmbernalstudio.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121212">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"José María Bernal","jobTitle":"UX/UI Designer","url":"https://jmbernalstudio.github.io/portfolio/","image":"https://jmbernalstudio.github.io/portfolio/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Sevilla","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/josemariabernalgomez","https://www.behance.net/jmbernalgomez"],"knowsAbout":["UX/UI Design","UX Research","User Flows","Wireframing","Prototyping","Design Systems","Responsive Design","Figma","HTML","CSS","Sass","Angular","TypeScript"],"alumniOf":[{"@type":"EducationalOrganization","name":"Upgrade Hub"},{"@type":"EducationalOrganization","name":"IES Camas"}],"knowsLanguage":["es","en"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Cpath d='M11 7v14a4 4 0 0 1-8 0M14 25v-9a3 3 0 0 1 6 0v9m0-9a3 3 0 0 1 6 0v9' fill='none' stroke='%23FF4F1F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ease:cubic-bezier(.2,.8,.15,1)}
 [data-pal=tinta]{--bg:#F1ECE3;--ink:#121212;--acc:#FF4F1F;--dark:#121212;--on:#F1ECE3}
-[data-pal=bosque]{--bg:#ECE8DE;--ink:#173A2E;--acc:#E9B44C;--dark:#173A2E;--on:#ECE8DE}
-[data-pal=burdeos]{--bg:#F2EBE3;--ink:#5B1A2B;--acc:#F28B54;--dark:#5B1A2B;--on:#F2EBE3}
-[data-pal=cobalto]{--bg:#F1ECE2;--ink:#001854;--acc:#FF62D3;--dark:#001854;--on:#F1ECE2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden;position:relative;transition:background .5s,color .5s}
@@ -41,10 +49,6 @@ header svg{width:30px;height:16px;display:block}
 header nav{display:flex;gap:22px}
 header nav a{text-decoration:none}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.pal{position:fixed;right:3vw;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:6px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 6px 5px 12px;transition:background .5s}
-.pal button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgb(0 0 0 / .15)}
-.pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-.pal button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* hero */
 .hero{height:100svh;min-height:560px;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -132,25 +136,19 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
  .pj{min-height:100svh}.pj .top{flex-direction:column}.pj .top p{text-align:left}.pj h2{font-size:22vw;margin-top:6svh}.pj .f0{width:58vw;left:4vw;top:50%}.pj .f1{width:38vw;right:4vw;top:64%}.pj .f2{width:30vw;right:30vw;top:76%}.pj{padding-bottom:18svh}.pj .go{bottom:5svh;left:9vw;right:9vw}
  .map{grid-template-columns:1fr;min-height:auto}.map .ring{width:70%;margin:14svh auto 10svh}.map .nd{width:96px}.map .nd b{font-size:12px}.map .nd .m{display:none}
  .say,.pj,.map,.ab,.ct{padding-left:9vw;padding-right:9vw}.cl{margin:8svh -9vw}.ct{padding-bottom:52svh}
- .ab .more,.ab .g{grid-template-columns:1fr;gap:3svh}.rowl{grid-template-columns:80px 1fr}.job button{grid-template-columns:72px 1fr 28px}.job .bd>div{padding-left:0}.pal{display:none}}
+ .ab .more,.ab .g{grid-template-columns:1fr;gap:3svh}.rowl{grid-template-columns:80px 1fr}.job button{grid-template-columns:72px 1fr 28px}.job .bd>div{padding-left:0}}
 @media(prefers-reduced-motion:reduce){.hero h1 .ch,.hero .tag,.hero .cue{animation:none;transform:none;opacity:1}.pj h2 span{transform:none;opacity:1}.say h2 .w{opacity:1}.map .nd{opacity:1}}
 </style>
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><span id="logo"></span><span class="m">UX/UI Designer · Frontend background</span><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
-<div class="pal m" role="group" aria-label="Paleta de color">
-<button type="button" data-p="tinta" style="--a:#121212;--b:#FF4F1F" aria-label="Tinta y naranja" aria-pressed="true"></button>
-<button type="button" data-p="bosque" style="--a:#173A2E;--b:#E9B44C" aria-label="Verde bosque y mostaza" aria-pressed="false"></button>
-<button type="button" data-p="burdeos" style="--a:#5B1A2B;--b:#F28B54" aria-label="Burdeos y melocotón" aria-pressed="false"></button>
-<button type="button" data-p="cobalto" style="--a:#001854;--b:#FF62D3" aria-label="Azul y rosa de tu marca" aria-pressed="false"></button></div>
+<header><span id="logo"></span><span class="m">UX/UI Designer · Sevilla</span><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
 
-<section class="hero cream" id="hero"><canvas id="hc" aria-label="Retrato de José María Bernal: mitad foto, mitad grabado de líneas que se ondulan con el cursor"></canvas>
+<section class="hero cream" id="hero"><canvas id="hc" role="img" aria-label="Retrato de José María Bernal"></canvas>
 <h1 id="nm" aria-label="José María Bernal"><span class="ln">José María</span><span class="ln">Bernal</span></h1>
-<p class="tag m">UX/UI Designer con background en desarrollo Frontend. Sevilla.</p>
-<p class="cue m">Baja ↓</p></section>
+<p class="tag m">UX/UI Designer con experiencia en desarrollo Frontend. Sevilla.</p></section>
 
-<section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Del Figma al HTML y CSS: wireframes, prototipos, componentes y responsive, pensados para que se puedan construir.</p></section>
+<section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Wireframes, prototipos y componentes responsive en Figma, pensados desde el principio para llevarse a HTML y CSS.</p></section>
 
 <div id="proyectos"></div>
 
@@ -160,7 +158,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 <div class="cl" aria-label="Proyectos Frontend para Red Eléctrica, Heineken, Seguridad Social y Orange"><div id="cl" aria-hidden="true"></div></div>
 <div class="g"><div><h3>Experiencia</h3><ol id="jobs"></ol></div><div><h3>Formación</h3><ol id="edu"></ol></div></div></section>
 
-<section class="ct dark" id="contacto"><p class="m">Contacto</p><h2>¿Hablamos?</h2><p>Busco puestos de UX/UI Designer o product designer. Desde Sevilla, en remoto, híbrido o presencial. Incorporación inmediata. Español nativo, inglés B1.</p>
+<section class="ct dark" id="contacto"><p class="m">Contacto</p><h2>¿Hablamos?</h2><p>Busco un puesto de UX/UI Designer o Product Designer. Vivo en Sevilla y puedo trabajar en remoto, en híbrido o en presencial, con incorporación inmediata. Hablo español nativo e inglés B1.</p>
 <div class="links"><a id="li" href="#">LinkedIn ↗</a><a id="be" href="#">Behance ↗</a></div>
 <div class="foot m"><span>José María Bernal</span><a href="#hero">Volver arriba ↑</a></div></section>
 
@@ -175,15 +173,11 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
 let INK,BG,ACC,DARK;
 const paint=()=>{INK=css('--ink');BG=css('--bg');ACC=css('--acc');DARK=css('--dark');document.getElementById('logo').innerHTML=J.svg('#fff')};paint();
-const pals=[...document.querySelectorAll('.pal button')];
-const setPal=p=>{root.dataset.pal=p;pals.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));paint();try{localStorage.setItem('jm-pal',p)}catch(_){}};
-pals.forEach(b=>b.addEventListener('click',()=>setPal(b.dataset.p)));
-try{const s=localStorage.getItem('jm-pal');if(s&&pals.some(b=>b.dataset.p===s))setPal(s)}catch(_){}
 
 const LI={
- lead:'Soy UX/UI Designer con background en desarrollo Frontend, especializado en diseñar y construir interfaces digitales cuidadas, funcionales y responsive.',
- more:['Mi experiencia previa como desarrollador Frontend me permite abordar el diseño no solo desde la parte visual y de experiencia de usuario, sino también entendiendo cómo las decisiones de diseño terminan convirtiéndose en producto: estructura, componentes, responsive, estados, viabilidad técnica y handoff a desarrollo.',
-  'Me interesa especialmente trabajar en productos digitales donde diseño y desarrollo colaboren desde el principio para conseguir experiencias coherentes, útiles y técnicamente realizables.'],
+ lead:'Soy UX/UI Designer y vengo del desarrollo Frontend. Diseño interfaces web y de producto sabiendo cómo se construyen.',
+ more:['Antes de dedicarme al diseño trabajé como desarrollador Frontend en NTT DATA. Por eso diseño pensando en cómo se va a construir cada pantalla: estructura, componentes, estados, responsive, viabilidad técnica y entrega a desarrollo.',
+  'Me interesan los equipos en los que diseño y desarrollo trabajan juntos desde el principio, para que lo que se diseña sea útil, coherente y se pueda construir.'],
  clients:['Red Eléctrica','Heineken','Seguridad Social','Orange'],
  jobs:[
   {y:'2024–2026',r:'UX/UI Designer',c:'Inycom · Nunsys Group',p:['Diseño de experiencias e interfaces digitales para proyectos web corporativos, participando desde la definición y estructuración de las soluciones hasta su diseño y posterior implementación.'],
@@ -194,7 +188,7 @@ const LI={
       {h:'Red Eléctrica (10/2020 – 03/2021)',l:['Desarrollo y evolución de interfaces y funcionalidades.','Maquetación y desarrollo de lógica para componentes.','Mantenimiento y evolución de una librería de componentes en Storybook, favoreciendo la reutilización y consistencia visual entre productos.'],t:'Storybook · Angular 9 · TypeScript · PrimeNG · Angular Material · HTML5 · CSS3 · Sass/SCSS'}]},
   {y:'2021',r:'Formador FP Dual',c:'NTT DATA',p:['Formador dentro del departamento Frontend de NTT DATA para alumnos de Formación Profesional Dual.'],l:['Formación práctica en CSS y Sass/SCSS.','Buenas prácticas de maquetación Frontend.','Introducción a metodologías y formas de trabajo de proyectos profesionales.','Transmisión de criterios de estructura, mantenibilidad y calidad visual de las interfaces.']},
   {y:'2020',r:'Frontend Developer · Prácticas',c:'NTT DATA',p:['Primera experiencia profesional en un equipo de desarrollo Frontend, en proyectos reales de un entorno corporativo. Aquí empecé en el ecosistema digital de Red Eléctrica.'],l:['Apoyo en el desarrollo y maquetación de interfaces web.','Creación y modificación de componentes.','Implementación de diseños con HTML, CSS/Sass y Angular.','Adaptación de interfaces a diferentes resoluciones.']}],
- study:[{y:'2023',t:'UX/UI Designer',c:'Upgrade Hub · formación intensiva en diseño de producto'},{y:'2017–2020',t:'CFGS Desarrollo de Aplicaciones Web',c:'IES Camas · nota media 9,0/10'}],
+ study:[{y:'2023',t:'UX/UI Designer',c:'Upgrade Hub'},{y:'2017–2020',t:'CFGS Desarrollo de Aplicaciones Web',c:'IES Camas'}],
  skills:['UX/UI Design','UI Design','Wireframing','Prototyping','User Flows','Information Architecture','Responsive Design','Design Systems','Figma','HTML','CSS','Sass/SCSS','JavaScript','Angular','TypeScript','Storybook']
 };
 
@@ -208,24 +202,24 @@ const sws=[...sayh.querySelectorAll('.w')];
 // projects, each a full screen
 const pick={juntos:['juntos-01','juntos-03','juntos-05'],bego:['bego-01','bego-03','bego-05'],aznalcollar:['aznalcollar-01','azn-photo-1','azn-photo-3'],isotipo:['isotipo-01','isotipo-02','isotipo-04']};
 document.getElementById('proyectos').outerHTML=J.order.map((k,i)=>{const p=J.P[k],cls=i%2?'dark':'cream';
- return `<section class="pj ${cls}" id="p-${k}" data-k="pj"><div class="top"><span class="m">0${i+1} / ${e(p.field)}</span><p class="m">${e(p.short)}</p></div>
+ return `<section class="pj ${cls}" id="p-${k}" data-k="pj"><div class="top"><span class="m">${e(p.field)}, ${p.year}</span><p class="m">${e(p.short)}</p></div>
  <h2 aria-label="${e(p.name)}">${[...p.name.toUpperCase()].map((c,j)=>`<span style="--i:${j}" aria-hidden="true">${c===' '?'&nbsp;':e(c)}</span>`).join('')}</h2>
- ${pick[k].map((f,j)=>`<button class="fl f${j}" type="button" data-open="${k}" data-sp="${[.18,-.22,.32][j]}" aria-label="Abrir ${e(p.name)}" style="--r:${[-4,5,-2][j]}deg"><img src="img/${f}.webp" alt="" loading="lazy"></button>`).join('')}
- <button class="go m" type="button" data-open="${k}">Ver proyecto · ${e(p.sub)}, ${p.year} ↗</button></section>`}).join('');
+ ${pick[k].map((f,j)=>`<button class="fl f${j}" type="button" data-open="${k}" data-sp="${[.18,-.22,.32][j]}" aria-label="Abrir ${e(p.name)}" style="--r:${[-4,5,-2][j]}deg"><img src="img/${f}.webp" alt="${e(p.name)}: ${e(p.tag)}" loading="lazy"></button>`).join('')}
+ <button class="go m" type="button" data-open="${k}">Ver proyecto</button></section>`}).join('');
 document.querySelectorAll('.pj').forEach(s=>{const h=s.querySelector('h2');const w=h.scrollWidth;if(w>innerWidth*.94)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*innerWidth*.94/w)+'px'});
 
 // specialties on a ring
-const ring=document.getElementById('ring'),SK=[['UX Research','Entender antes de diseñar'],['User Flows','Flujos y arquitectura'],['Wireframing','De la idea a la estructura'],['Prototyping','Figma, de baja a alta'],['Design Systems','Componentes reutilizables'],['Responsive','Cualquier pantalla'],['HTML · CSS · SCSS','Maquetación'],['Angular · TS','Frontend']];
-ring.insertAdjacentHTML('beforeend',SK.map((s,i)=>{const a=-Math.PI/2+(i+.5)*Math.PI*2/SK.length,rl=innerWidth<760?62:66,x=50+Math.cos(a)*rl,y=50+Math.sin(a)*rl;return `<div class="nd" style="left:${x}%;top:${y}%;--i:${i}"><b>${e(s[0])}</b><span class="m">${e(s[1])}</span></div>`}).join(''));
+const ring=document.getElementById('ring'),SK=[['UX Research'],['User Flows'],['Wireframing'],['Prototyping'],['Design Systems'],['Responsive Design'],['HTML, CSS y SCSS'],['Angular y TypeScript']];
+ring.insertAdjacentHTML('beforeend',SK.map((s,i)=>{const a=-Math.PI/2+(i+.5)*Math.PI*2/SK.length,rl=innerWidth<760?62:66,x=50+Math.cos(a)*rl,y=50+Math.sin(a)*rl;return `<div class="nd" style="left:${x}%;top:${y}%;--i:${i}"><b>${e(s[0])}</b></div>`}).join(''));
 
 // about
 const ul=a=>'<ul>'+a.map(x=>`<li>${e(x)}</li>`).join('')+'</ul>';
-const keys=/^(ux\/ui|designer|frontend|diseñar|construir|responsive)/i;
+const keys=/^(ux\/ui|designer|frontend|construyen)/i;
 document.getElementById('lead').innerHTML=LI.lead.split(/\s+/).map(w=>keys.test(w)?`<span class="k">${e(w)}</span>`:e(w)).join(' ');
 document.getElementById('more').innerHTML=LI.more.map(p=>`<p>${e(p)}</p>`).join('');
 document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div>${j.p.map(p=>`<p>${e(p)}</p>`).join('')}${j.l?ul(j.l):''}${j.s?j.s.map(x=>`<h4>${e(x.h)}</h4>${ul(x.l)}<p class="tech">${e(x.t)}</p>`).join(''):''}${j.t?`<p class="tech">${e(j.t)}</p>`:''}</div></div></li>`).join('');
-const EDX=['Bootcamp de diseño UX/UI, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020.'];
-document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(s.c)}</p><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
+const EDX=['Bootcamp intensivo de diseño UX/UI y de producto, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020. Nota media de 9,0 sobre 10.'];
+document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b><em>${e(s.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
 document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(build,750)}));
 const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<span>Proyectos Frontend para</span>'+LI.clients.map(c=>`<span><i>✳</i> ${c}</span>`).join('')).join('');
 document.getElementById('li').href=C.linkedin;document.getElementById('be').href=J.behance;
@@ -304,7 +298,7 @@ function build(){
 // the line is drawn up to the first point that is still below the reading line
 function lenAt(y){for(const t of TAB)if(t[2]>y)return t[0];return LEN}
 let last=0,maxL=0;
-function frame(){const y=scrollY+innerHeight*.75;
+function frame(){const dh=document.documentElement.scrollHeight,end=Math.max(0,Math.min(1,(scrollY+innerHeight-(dh-innerHeight))/innerHeight)),y=scrollY+innerHeight*(.75+.4*end);
  if(LEN){const L=still?LEN:lenAt(y);maxL+=(L-maxL)*.1;TPS.forEach(e=>e.style.strokeDashoffset=LEN-maxL);
   DOTS.forEach(([c,l])=>c.classList.toggle('on',maxL>=l-2))}
  const k=Math.round(Math.max(0,Math.min(1,(scrollY+innerHeight*.6-abs(sayh).y)/(abs(sayh).h+innerHeight*.15)))*sws.length);sws.forEach((w,i)=>w.classList.toggle('on',still||i<k));
