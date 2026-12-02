@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>José María Bernal · UX/UI Designer en Sevilla</title>
-<meta name="description" content="Portfolio de José María Bernal, UX/UI Designer en Sevilla con experiencia en desarrollo Frontend. Diseño de interfaces web y de producto en Figma: wireframes, prototipos y design systems.">
+<title>José María Bernal · UX/UI Designer · Sevilla y remoto</title>
+<meta name="description" content="Portfolio de José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido, con experiencia en desarrollo Frontend. Diseño de interfaces web y de producto en Figma: wireframes, prototipos y design systems.">
 <meta name="author" content="José María Bernal">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jmbernalstudio.github.io/portfolio/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="José María Bernal">
-<meta property="og:title" content="José María Bernal · UX/UI Designer en Sevilla">
+<meta property="og:title" content="José María Bernal · UX/UI Designer · Sevilla y remoto">
 <meta property="og:description" content="UX/UI Designer con experiencia en desarrollo Frontend. Diseño interfaces web y de producto sabiendo cómo se construyen.">
 <meta property="og:url" content="https://jmbernalstudio.github.io/portfolio/">
 <meta property="og:image" content="https://jmbernalstudio.github.io/portfolio/img/og.jpg">
@@ -224,6 +224,7 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 @keyframes wfin{from{clip-path:circle(0 at var(--vx,50%) var(--vy,50%))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,50%))}}
 .toast{position:fixed;left:50%;bottom:calc(var(--s12) + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);z-index:90;background:#121212;color:#F1ECE3;padding:var(--s2) var(--s3);border-radius:999px;opacity:0;transition:opacity .3s,transform .5s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.acc{background:var(--acc);color:#121212}
 </style>
 </head>
 <body>
@@ -231,9 +232,9 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 <header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>j</kbd><kbd>m</kbd></span><span class="tx"><span class="k">Escribe jm o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
-<section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer en Sevilla</h1>
-<p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces</span><span class="sl">productos</span><span class="sl">prototipos</span><span class="sl">componentes</span></span></span> en Sevilla.</p>
-<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>Sevilla</li><li>Incorporación inmediata</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></section>
+<section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
+<p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
+<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>De Sevilla, en remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></section>
 <div class="card6" aria-hidden="true"><img src="img/jose-cut.webp" alt=""></div>
 
 <section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Wireframes, prototipos y componentes responsive en Figma, pensados desde el principio para llevarse a HTML y CSS.</p></section>
@@ -288,7 +289,7 @@ const sws=[...sayh.querySelectorAll('.w')];
 
 // projects, each a full screen
 const pick={juntos:['juntos-01','juntos-03','juntos-05'],bego:['bego-01','bego-03','bego-05'],aznalcollar:['aznalcollar-01','azn-photo-1','azn-photo-3'],isotipo:['isotipo-01','isotipo-02','isotipo-04']};
-document.getElementById('proyectos').outerHTML=J.order.map((k,i)=>{const p=J.P[k],cls=i%2?'dark':'cream';
+document.getElementById('proyectos').innerHTML=J.order.map((k,i)=>{const p=J.P[k],cls=i%2?'dark':'cream';
  return `<section class="pj ${cls}" id="p-${k}" data-k="pj"><div class="top"><span class="m">${e(p.field)}, ${p.year}</span><p class="m">${e(p.short)}</p></div>
  <h2 aria-label="${e(p.name)}">${(()=>{let j=0;return p.name.toUpperCase().split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="c" style="--i:${j++}">${e(c)}</span>`).join('')}</span>`).join(' ')})()}</h2>
  ${pick[k].map((f,j)=>`<button class="fl f${j}" type="button" data-open="${k}" data-sp="${[.18,-.22,.32][j]}" aria-label="Abrir ${e(p.name)}" style="--r:${[-4,5,-2][j]}deg"><img src="img/${f}.webp" alt="${e(p.name)}: ${e(p.tag)}" loading="lazy"></button>`).join('')}
@@ -416,7 +417,7 @@ build();frame();
  const label=()=>{const on=R.classList.contains('wf');chip.setAttribute('aria-pressed',on);tx.innerHTML=on?'Volver al diseño final':'<span class="k">Escribe jm o pulsa aquí</span><span class="t">Toca para ver el boceto</span>'};
  const flip=(x,y)=>{R.style.setProperty('--vx',x+'px');R.style.setProperty('--vy',y+'px');const go=()=>{R.classList.toggle('wf');label()};
   if(document.startViewTransition&&!still)document.startViewTransition(go);else go();
-  setTimeout(()=>say(R.classList.contains('wf')?'Así es la web en wireframe, antes del diseño visual.':'De vuelta al diseño final.'),400)};
+  setTimeout(()=>{toast.classList.toggle('acc',!R.classList.contains('wf'));say(R.classList.contains('wf')?'Así es la web en wireframe, antes del diseño visual.':'De vuelta al diseño final.')},400)};
  chip.addEventListener('click',e=>{const r=chip.getBoundingClientRect();flip(r.left+r.width/2,r.top+r.height/2)});
  let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-2);
   if(buf.endsWith('j')||buf==='jm'){chip.classList.remove('hit');void chip.offsetWidth;chip.classList.add('hit')}
