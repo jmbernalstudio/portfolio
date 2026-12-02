@@ -74,7 +74,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
 .hcta:hover{background:#F1ECE3}
 /* hero */
-.hero{min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s8);padding:var(--s16) var(--side) var(--s6)}
+.hero{--g:var(--s8);min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g);padding:calc(var(--hb,72px) + var(--g)) var(--side) var(--s6)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .s6{font-family:var(--f-display);font-weight:var(--w-display);font-size:var(--t2);line-height:var(--l2);letter-spacing:var(--d-track);max-width:15ch;margin:0;opacity:0;transform:translateY(32px);animation:rise 1.1s .2s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -182,7 +182,7 @@ html .cv-meta dd{font-weight:var(--w-strong)}
  .map{grid-template-columns:1fr;min-height:auto}.map .ring{width:min(70%,440px);margin:var(--s12) auto var(--s8)}
  .ct{padding-bottom:52svh}
  .ab .g{grid-template-columns:1fr;gap:var(--s8)}}
-@media(max-width:760px){#tp,#ts{stroke-width:4}#th{stroke-width:8}header{gap:var(--s2);padding-left:var(--s2)}header nav{gap:var(--s2)}.hero{gap:var(--s6)}.facts6{flex-direction:column;gap:var(--s1)}
+@media(max-width:760px){#tp,#ts{stroke-width:4}#th{stroke-width:8}header{gap:var(--s2);padding-left:var(--s2)}header nav{gap:var(--s2)}.hero{--g:var(--s6)}.facts6{flex-direction:column;gap:var(--s1)}
  .pj h2{margin-top:var(--s6)}.pj .f0{width:58vw;left:4vw;top:50%}.pj .f1{width:38vw;right:4vw;top:64%}.pj .f2{width:30vw;right:30vw;top:76%}
  .map .nd{width:96px}.map .nd b{font-size:var(--t6);line-height:var(--l6)}.map .nd .m{display:none}
  .ab .more{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}.job .bd ul:not(.tech){padding-left:var(--s3)}}
@@ -237,7 +237,7 @@ header,.wfk,.toast:not(.acc){background-color:rgb(18 18 18 / .8);background-imag
 .hero{position:sticky;top:0;z-index:0;overflow:hidden}
 body>section:not(.hero){z-index:1}
 .hsp{height:110svh}
-.hin{display:flex;flex-direction:column;gap:inherit}
+.hin{flex:1;display:flex;flex-direction:column;gap:inherit}.hin .s6{margin-block:auto}
 .fz{position:absolute;left:0;top:0;width:100%;height:100svh;z-index:2;overflow:hidden;background:var(--acc);pointer-events:none;opacity:0;contain:strict}
 .fz img{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);max-width:none;display:block;transform-origin:0 0;filter:contrast(1.1)}
 @keyframes fzc{from{clip-path:inset(var(--c0))}to{clip-path:inset(0 0 0 0 round 0px)}}
@@ -266,7 +266,7 @@ body>section:not(.hero){z-index:1}
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
-<div class="hin"><p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
+<div class="hin"><p class="s6" aria-hidden="true">Mi nombre es José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
 <div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>Sevilla, remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos destacados</a><a class="b2" href="#contacto">Contacto</a></div></div></div></section>
 <div class="hsp" aria-hidden="true"></div>
 
