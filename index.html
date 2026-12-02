@@ -33,6 +33,7 @@
  --t4:24px;--l4:32px;     /* highlighted text */
  --t5:16px;--l5:24px;     /* text, details */
  --t6:12px;--l6:16px;     /* labels */
+ --ic1:16px;--ic2:24px;    /* icons: two sizes only (ic2 sits next to t3 text) */
  /* space: multiples of 8 */
  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s16:128px;
  --side:48px;--sec:128px;
@@ -41,7 +42,7 @@
  --w-display:800;--w-text:400;--w-strong:800;--d-case:none;--d-track:-.055em;--d-lh:var(--l2);--d-style:normal;--acc-style:normal;--lab-track:.1em;--d-stretch:100%}
 [data-pal=tinta]{--bg:#F1ECE3;--ink:#121212;--acc:#FF2D20;--dark:#121212;--on:#F1ECE3}
 @media(max-width:1099px){:root{--t1:112px;--l1:112px;--t2:80px;--l2:80px;--t3:32px;--l3:40px;--t4:20px;--l4:32px}}
-@media(max-width:760px){:root{--t1:64px;--l1:64px;--t2:48px;--l2:48px;--t3:24px;--l3:32px;--t4:16px;--l4:24px}}
+@media(max-width:760px){:root{--ic2:16px;--t1:64px;--l1:64px;--t2:48px;--l2:48px;--t3:24px;--l3:32px;--t4:16px;--l4:24px}}
 @media(max-width:760px){:root{--side:32px;--sec:96px}}
 
 *{box-sizing:border-box}
@@ -139,7 +140,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .cl{background:var(--ink);color:var(--bg);overflow:hidden;padding:var(--s2) 0;margin:var(--s12) calc(-1 * var(--side));transform:rotate(-2deg) scale(1.04);transition:background .5s,color .5s}
 .cl div{display:flex;white-space:nowrap;width:max-content;animation:band 60s linear infinite;will-change:transform;font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t3);letter-spacing:calc(var(--d-track) * .6);line-height:var(--l3);will-change:transform;text-transform:var(--d-case)}
 @keyframes band{to{transform:translate3d(var(--bw,-25%),0,0)}}
-.cl span{padding-right:.6em}.cl .bs{flex:none;align-self:center;width:2px;height:.75em;margin-right:.6em;background:currentColor;opacity:.5}.cl i svg{display:inline-block;width:.62em;height:.62em;vertical-align:.02em}.cl i{font-style:var(--acc-style);color:var(--acc)}
+.cl span{padding-right:.6em}.cl .bs{flex:none;align-self:center;width:2px;height:.75em;margin-right:.6em;background:currentColor;opacity:.5}.cl i svg{display:inline-block;width:var(--ic2);height:var(--ic2);vertical-align:.02em}.cl i{font-style:var(--acc-style);color:var(--acc)}
 .ab .g{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s8)}
 .ab h3{font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;margin:0 0 var(--s2)}
 .ab ol{list-style:none;margin:0;padding:0}
@@ -148,13 +149,14 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .job button{all:unset;cursor:pointer;display:grid;grid-template-columns:112px 1fr 32px;gap:var(--s2);width:100%;padding:var(--s3) 0;align-items:start;font:var(--w-text) var(--t4)/var(--l4) var(--f-text)}
 .job button>span{font:var(--w-text) var(--t5)/var(--l4) var(--f-text);opacity:.7}
 .job button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.job .pl{width:32px;height:32px;border:1.5px solid currentColor;border-radius:50%;position:relative;transition:transform .5s var(--ease),background .3s}
-.job .pl::before,.job .pl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:currentColor}
-.job .pl::after{transform:rotate(90deg);transition:transform .5s var(--ease)}
+.job .pl{width:32px;height:32px;border:1.5px solid currentColor;border-radius:50%;position:relative;transition:transform .45s cubic-bezier(.25,1,.5,1),background .2s}
+.job .pl::before,.job .pl::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:currentColor}
+.job .pl::after{transform:rotate(90deg);transition:transform .45s cubic-bezier(.25,1,.5,1)}
 .job.open .pl{transform:rotate(180deg);background:var(--acc)}.job.open .pl::after{transform:rotate(0)}
-.job .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.job .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.25,1,.5,1)}
 .job.open .bd{grid-template-rows:1fr}
-.job .bd>div{overflow:hidden;padding-left:128px;font-size:var(--t5);line-height:var(--l5)}
+.job .bd>div{overflow:hidden;padding-left:128px;font-size:var(--t5);line-height:var(--l5);opacity:0;transform:translate3d(0,-8px,0);transition:opacity .2s,transform .45s cubic-bezier(.25,1,.5,1)}
+.job.open .bd>div{opacity:1;transform:none;transition:opacity .3s .1s,transform .45s cubic-bezier(.25,1,.5,1)}
 .job .bd p{margin:0 0 var(--s2);max-width:60ch;opacity:.85}
 .job .bd h4{margin:var(--s2) 0 var(--s1);font-size:var(--t5);line-height:var(--l5);font-weight:var(--w-strong)}
 .job .bd ul{margin:0 0 var(--s2);padding-left:var(--s2)}
@@ -252,8 +254,8 @@ body>section:not(.hero){z-index:1}
 @media(prefers-reduced-motion:reduce){.hero{position:relative}.hsp{display:none}.cl div{animation:none}}
 @media(hover:none){header,.wfk,.toast:not(.acc){-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}}
 
-.ic{display:inline-block;width:16px;height:16px;flex:none;vertical-align:middle}
-.ct .links a{display:inline-flex;align-items:center;gap:.25em}.ct .links .ic{width:.6em;height:.6em}
+.ic{display:inline-block;width:var(--ic1);height:var(--ic1);flex:none;vertical-align:middle}
+.ct .links a{display:inline-flex;align-items:center;gap:.25em}.ct .links .ic{width:var(--ic2);height:var(--ic2)}
 .ct .foot a{display:inline-flex;align-items:center;gap:var(--s1)}
 </style>
 </head>
@@ -339,7 +341,7 @@ const tg=t=>`<ul class="tech">${t.split(/\s*·\s*/).map(x=>`<li>${e(x)}</li>`).j
 document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div>${j.p.map(p=>`<p>${e(p)}</p>`).join('')}${j.l?ul(j.l):''}${j.s?j.s.map(x=>`<h4>${e(x.h)}</h4>${ul(x.l)}${tg(x.t)}`).join(''):''}${j.t?tg(j.t):''}</div></div></li>`).join('');
 const EDX=['Bootcamp intensivo de diseño UX/UI y de producto, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020. Nota media de 9,0 sobre 10.'];
 document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b><em>${e(s.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
-document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(build,750)}));
+document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);clearTimeout(window.__jb);window.__jb=setTimeout(build,470)}));
 const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<b class="bs" aria-hidden="true"></b><span>Proyectos Frontend para:</span>'+LI.clients.map(c=>`<span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"/></svg></i> ${c}</span>`).join('')).join('');
 document.getElementById('li').href=C.linkedin;document.getElementById('be').href=J.behance;
 
@@ -410,13 +412,20 @@ function build(){
   +` A${f(a)},${f(a)} 0 0 1 ${P2(m0+2*a,xh)} L${P2(m0+2*a,base)} L${P2(m0+2*a,xh)} A${f(a)},${f(a)} 0 0 1 ${P2(m0+4*a,xh)} L${P2(m0+4*a,base)}`;
  D.push([m0+4*a,base]);
  TPS.forEach(e=>e.setAttribute('d',d));LEN=tp.getTotalLength();TPS.forEach(e=>e.style.strokeDasharray=LEN);
- TAB=[];for(let l=0;l<=LEN;l+=8){const p=tp.getPointAtLength(l);TAB.push([l,p.x,p.y])}
+ TAB=[];{const NS='http://www.w3.org/2000/svg',sp=document.createElementNS(NS,'path');svg.appendChild(sp);let cx=0,cy=0,acc=0;
+  // sample each segment on its own short path: getPointAtLength on the whole path is O(length) per call
+  for(const seg of d.trim().split(/(?=[MLA])/)){const n=seg.trim().slice(1).split(/[\s,]+/).map(Number),c=seg.trim()[0];
+   if(c==='M'){cx=n[0];cy=n[1];if(!TAB.length)TAB.push([0,cx,cy]);continue}
+   sp.setAttribute('d',`M${cx},${cy} ${seg}`);const sl=sp.getTotalLength();
+   if(c==='L'){TAB.push([acc+sl,n[0],n[1]])}else{for(let l=24;l<sl;l+=24){const p=sp.getPointAtLength(l);TAB.push([acc+l,p.x,p.y])}TAB.push([acc+sl,n[5],n[6]])}
+   acc+=sl;cx=c==='L'?n[0]:n[5];cy=c==='L'?n[1]:n[6]}
+  sp.remove()}
  dots.innerHTML=D.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${mob?4.5:5.5}"/>`).join('');
  DOTS=[...dots.children].map((c,i)=>{let best=0,bd=1e9;for(const t of TAB){const q=(t[1]-D[i][0])**2+(t[2]-D[i][1])**2;if(q<bd){bd=q;best=t[0]}}return[c,best]});
  measure();
 }
 // the line is drawn up to the first point that is still below the reading line
-function lenAt(y){for(const t of TAB)if(t[2]>y)return t[0];return LEN}
+function lenAt(y){for(let i=0;i<TAB.length;i++){const t=TAB[i];if(t[2]>y){if(!i)return 0;const a=TAB[i-1],k=a[2]===t[2]?1:(y-a[2])/(t[2]-a[2]);return a[0]+(t[0]-a[0])*Math.max(0,Math.min(1,k))}}return LEN}
 let last=0,maxL=0;
 // layout values read once per build/resize, so the frame loop never forces a layout
 let SAY={y:0,h:1},FL=[],lastOff=-1,lastK=-1;
@@ -434,7 +443,8 @@ function frame(){const dh=document.documentElement.scrollHeight,sy=scrollY,ih=in
  if(!still)setInterval(()=>{if(document.hidden)return;i=(i+1)%words.length;size()},2200);
  addEventListener('resize',size);document.fonts.ready.then(size);size();
 }
-addEventListener('resize',()=>setTimeout(build,100));document.fonts.ready.then(()=>setTimeout(build,50));addEventListener('load',build);
+// phones fire resize when the address bar shows or hides: rebuild only when the width changes
+let bW=innerWidth,bT;addEventListener('resize',()=>{if(innerWidth===bW)return;bW=innerWidth;clearTimeout(bT);bT=setTimeout(build,150)});document.fonts.ready.then(()=>setTimeout(build,50));addEventListener('load',build);
 build();frame();
 
 // hero zoom: work out the start and end frames once; the browser runs the animation from the scroll position
