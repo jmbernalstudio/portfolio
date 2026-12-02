@@ -39,7 +39,7 @@
  /* families, weights and display treatment (set per version) */
  --f-display:"Manrope",system-ui,sans-serif;--f-text:"Manrope",system-ui,sans-serif;
  --w-display:800;--w-text:400;--w-strong:800;--d-case:none;--d-track:-.055em;--d-lh:.92;--d-style:normal;--acc-style:normal;--lab-track:.1em;--d-stretch:100%}
-[data-pal=tinta]{--bg:#F1ECE3;--ink:#121212;--acc:#FF4F1F;--dark:#121212;--on:#F1ECE3}
+[data-pal=tinta]{--bg:#F1ECE3;--ink:#121212;--acc:#FF2D20;--dark:#121212;--on:#F1ECE3}
 @media(max-width:760px){:root{--t4:16px;--l4:24px;--side:32px;--sec:96px}}
 
 *{box-sizing:border-box}
@@ -214,7 +214,7 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 .wfk.hit kbd{animation:press .35s var(--ease)}
 @keyframes press{50%{transform:translateY(3px);box-shadow:none}}
 .wfk .tx{padding-left:var(--s1)}
-.wf .wfk{background:var(--acc);color:#121212}.wf .wfk:hover{background:#ff6a40}.wf .wfk kbd{background:#121212;color:#F1ECE3}
+.wf .wfk{background:var(--acc);color:#121212}.wf .wfk:hover{background:#ff5a4f}.wf .wfk kbd{background:#121212;color:#F1ECE3}
 @media(hover:none){.wfk .k{display:none}}
 @media(hover:hover){.wfk .t{display:none}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -223,7 +223,7 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 .toast{position:fixed;left:50%;bottom:calc(var(--s12) + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);z-index:90;background:#121212;color:#F1ECE3;padding:var(--s2) var(--s3);border-radius:999px;opacity:0;transition:opacity .3s,transform .5s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.acc{background:var(--acc);color:#121212}
-:root{--cvb:#121212;--cvi:#F1ECE3;--cvs:#a8a49c;--cva:#FF4F1F}
+:root{--cvb:#121212;--cvi:#F1ECE3;--cvs:#a8a49c;--cva:#FF2D20}
 </style>
 </head>
 <body>
@@ -422,7 +422,7 @@ build();frame();
   if(buf.endsWith('j')||buf==='jm'){chip.classList.remove('hit');void chip.offsetWidth;chip.classList.add('hit')}
   if(buf==='jm'){buf='';flip(innerWidth/2,innerHeight/2)}});
  const show=()=>chip.classList.toggle('show',scrollY>innerHeight*.6||R.classList.contains('wf'));addEventListener('scroll',show,{passive:true});show();
- console.log('%cSi estás leyendo esto, hablamos el mismo idioma.','font:800 20px/1.4 Manrope,sans-serif;color:#FF4F1F');
+ console.log('%cSi estás leyendo esto, hablamos el mismo idioma.','font:800 20px/1.4 Manrope,sans-serif;color:#FF2D20');
  console.log('%cEsta web está hecha con HTML, CSS y JavaScript, sin plantillas ni frameworks, y todo el espaciado va en múltiplos de 8.\n¿Buscas a alguien que diseñe la interfaz y también sepa construirla? Escríbeme: '+C.linkedin,'font:400 14px/1.6 Manrope,sans-serif');}
 }
 </script>
