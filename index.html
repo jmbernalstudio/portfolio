@@ -62,20 +62,36 @@ section{position:relative}
 #ts{stroke:#000;stroke-opacity:.2;stroke-width:5;transform:translate(1px,2.2px)}
 #thread circle{fill:var(--acc);stroke:none;transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #thread circle.on{transform:scale(1)}
-header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--side);pointer-events:none;color:#fff;mix-blend-mode:difference}
-header>*{pointer-events:auto}
+header{position:fixed;left:0;right:0;top:var(--s2);margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:50;display:flex;align-items:center;gap:var(--s4);padding:var(--s1) var(--s1) var(--s1) var(--s3);background:#121212;color:#F1ECE3;border-radius:999px;box-shadow:0 8px 32px -16px rgb(0 0 0 / .6)}
 header svg{width:32px;height:16px;display:block}
 header nav{display:flex;gap:var(--s3)}
-header nav a{text-decoration:none}
+header nav a{text-decoration:none;white-space:nowrap}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
+.hcta:hover{background:#F1ECE3}
 /* hero */
-.hero{height:100svh;min-height:560px;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.hero h1{position:absolute;left:var(--side);top:var(--s16);font-size:var(--t1);z-index:2;pointer-events:none}
-.hero h1 .ln{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em}
-.hero h1 .ch{display:inline-block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.3s + var(--i)*45ms)}
-@keyframes up{to{transform:none}}
-.hero .tag{position:absolute;left:var(--side);bottom:var(--s6);max-width:40ch;z-index:2;opacity:0;animation:fade 1s 1.2s forwards}
+.hero{min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s8);padding:var(--s16) var(--side) var(--s6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.s6{font-family:var(--f-display);font-weight:var(--w-display);font-size:var(--t2);line-height:1.05;letter-spacing:var(--d-track);max-width:15ch;margin:0;opacity:0;transform:translateY(32px);animation:rise 1.1s .2s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.s6 .nw{white-space:nowrap}
+.face6{display:inline-block;position:relative;width:1.6em;height:.8em;border-radius:999px;overflow:hidden;vertical-align:-.08em;background:var(--acc);transition:width .7s var(--ease);cursor:pointer}
+.face6 img{position:absolute;left:50%;top:0;width:1.6em;transform:translate(-50%,-27%);filter:contrast(1.1);transition:transform .7s var(--ease)}
+.face6:hover,.face6.on{width:2.6em}.face6:hover img,.face6.on img{transform:translate(-50%,-30%) scale(1.1)}
+.slot{display:inline-block;height:1.3em;margin-bottom:-.25em;overflow:hidden;vertical-align:top;color:var(--acc);transition:width .7s var(--ease)}
+.slot>span{display:flex;flex-direction:column;align-items:flex-start;transition:transform .7s var(--ease)}
+.slot .sl{display:block;height:1.3em;line-height:1.05;white-space:nowrap}
+.row6{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);opacity:0;animation:fade 1s 1s forwards}
+.facts6{display:flex;list-style:none;margin:0;padding:0;gap:var(--s3)}
+.acts6{display:flex;gap:var(--s2)}
+.acts6 a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border-radius:999px;text-decoration:none}
+.acts6 .b1{background:var(--ink);color:var(--bg)}.acts6 .b2{box-shadow:inset 0 0 0 1.5px currentColor}
+.acts6 a:hover{background:var(--acc);color:#121212;box-shadow:none}
+.acts6 a:focus-visible,.hcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.card6{position:fixed;left:0;top:0;width:240px;height:320px;border-radius:8px;overflow:hidden;background:var(--acc);pointer-events:none;z-index:60;opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .3s,transform .5s var(--ease)}
+.card6 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.card6.on{opacity:1;transform:scale(1) rotate(-6deg)}
+@media(max-width:760px){.card6{width:168px;height:224px}}
 @keyframes fade{to{opacity:1}}
 /* statement */
 .say{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--sec) var(--side)}
@@ -160,21 +176,22 @@ html .cv-head h2,html .cv-next strong{font-family:var(--f-display);font-weight:v
 html .cv-head .d{margin-top:var(--s3)}
 html .cv-head .n,html .cv-meta,html .cv-meta dt{font-size:var(--t5);line-height:var(--l5)}
 html .cv-meta dd{font-weight:var(--w-strong)}
-@media(max-width:760px){#tp,#ts{stroke-width:4}#th{stroke-width:8}header>span:nth-child(2){display:none}header nav{gap:var(--s2)}.hero h1{top:var(--s12)}
+@media(max-width:760px){#tp,#ts{stroke-width:4}#th{stroke-width:8}header{gap:var(--s2);padding-left:var(--s2)}header nav{gap:var(--s2)}.hero{gap:var(--s6)}.row6{flex-direction:column;align-items:flex-start}.facts6{flex-direction:column;gap:var(--s1)}
  .pj{min-height:100svh}.pj .top{flex-direction:column;gap:var(--s2)}.pj .top p{text-align:left}.pj h2{font-size:22vw;margin-top:var(--s6)}.pj .f0{width:58vw;left:4vw;top:50%}.pj .f1{width:38vw;right:4vw;top:64%}.pj .f2{width:30vw;right:30vw;top:76%}.pj{padding-bottom:var(--s16)}.pj .go{bottom:var(--s4);left:var(--side);right:var(--side)}
  .map{grid-template-columns:1fr;min-height:auto}.map .ring{width:70%;margin:var(--s12) auto var(--s8)}.map .nd{width:96px}.map .nd b{font-size:var(--t6);line-height:var(--l6)}.map .nd .m{display:none}
  .ct{padding-bottom:52svh}
  .ab .more,.ab .g{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}}
-@media(prefers-reduced-motion:reduce){.hero h1 .ch,.hero .tag{animation:none;transform:none;opacity:1}.pj h2 span{transform:none;opacity:1}.say h2 .w{opacity:1}.map .nd{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s6,.row6{animation:none;transform:none;opacity:1}.slot>span,.face6,.face6 img{transition:none}.pj h2 span{transform:none;opacity:1}.say h2 .w{opacity:1}.map .nd{opacity:1}}
 </style>
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><span id="logo"></span><span class="m">UX/UI Designer · Sevilla</span><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
+<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
 
-<section class="hero cream" id="hero"><canvas id="hc" role="img" aria-label="Retrato de José María Bernal"></canvas>
-<h1 id="nm" aria-label="José María Bernal"><span class="ln">José María</span><span class="ln">Bernal</span></h1>
-<p class="tag m">UX/UI Designer con experiencia en desarrollo Frontend. Sevilla.</p></section>
+<section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer en Sevilla</h1>
+<p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces</span><span class="sl">productos</span><span class="sl">prototipos</span><span class="sl">componentes</span></span></span> en Sevilla.</p>
+<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>Sevilla</li><li>Incorporación inmediata</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></section>
+<div class="card6" aria-hidden="true"><img src="img/jose-cut.webp" alt=""></div>
 
 <section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Wireframes, prototipos y componentes responsive en Figma, pensados desde el principio para llevarse a HTML y CSS.</p></section>
 
@@ -193,7 +210,6 @@ html .cv-meta dd{font-weight:var(--w-strong)}
 <script src="shared/data.js"></script>
 <script src="shared/mix.js"></script>
 <script src="shared/case.js"></script>
-<script src="shared/half.js"></script>
 <script>
 {
 const J=window.JM,e=J.esc,C=J.cv,root=document.documentElement;
@@ -334,12 +350,18 @@ function frame(){const dh=document.documentElement.scrollHeight,end=Math.max(0,M
   last+=.6;const w=cl.scrollWidth/4;cl.style.transform=`translateX(${-(last%w)}px)`}
  requestAnimationFrame(frame)}
 
-// portrait
-const img=new Image();img.src='img/w-front.webp';
-img.onload=()=>{
- const box=(W,H,c)=>{const h=W<760?H*.6:H*.94,w=h*c.w/c.h;const b={x:W<760?(W-w)/2:W*.6-w/2,y:H-h,w,h};return b};
- JM.half(document.getElementById('hc'),img,{x:0,y:0,w:img.width,h:img.height},{split:.5,shape:'bar',intro:true,auto:true,spring:.03,ink:()=>INK,bg:()=>BG,filter:'grayscale(1) contrast(1.1)',step:W=>W<760?5:6,R:W=>W<760?70:130,box});
- build()};
+// hero sentence
+{const slot=document.querySelector('.slot'),inner=slot.firstElementChild,words=[...slot.querySelectorAll('.sl')];let i=0;
+ const size=()=>{slot.style.width=words[i].scrollWidth+'px';inner.style.transform=`translateY(${-i*words[0].offsetHeight}px)`};
+ if(!still)setInterval(()=>{if(document.hidden)return;i=(i+1)%words.length;size()},2200);
+ addEventListener('resize',size);document.fonts.ready.then(size);size();
+ const face=document.querySelector('.face6'),card=document.querySelector('.card6');let tm;
+ const place=()=>{const w=card.offsetWidth,h=card.offsetHeight,m=24,top=88,f=face.getBoundingClientRect();let cx=f.right+m;if(cx+w>innerWidth-m)cx=f.left-m-w;if(cx<m)cx=(innerWidth-w)/2;let cy=f.top+f.height/2-h/2;if(cx===(innerWidth-w)/2)cy=f.bottom+m;cy=Math.max(top,Math.min(innerHeight-m-h,cy));card.style.left=cx+'px';card.style.top=cy+'px'};
+ const show=(e,on)=>{if(on)place();card.classList.toggle('on',on);face.classList.toggle('on',on)};
+ face.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(e,true)});face.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(e,false)});
+ face.addEventListener('transitionend',()=>{if(card.classList.contains('on'))place()});
+ face.addEventListener('click',e=>{if(e.pointerType==='mouse')return;const on=!card.classList.contains('on');show(e,on);clearTimeout(tm);if(on)tm=setTimeout(()=>show(e,false),2500)});
+ addEventListener('scroll',()=>{if(card.classList.contains('on'))show(null,false)},{passive:true});}
 addEventListener('resize',()=>setTimeout(build,100));document.fonts.ready.then(()=>setTimeout(build,50));addEventListener('load',build);
 build();frame();
 }
