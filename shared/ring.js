@@ -21,19 +21,22 @@
     var cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, path = s.firstChild;
     var bb = parseFloat(cs.borderBottomWidth) || 0, rad = parseFloat(cs.borderTopLeftRadius) || 0, d, sw = 2, o = 0;
     s.style.width = w + 'px'; s.style.height = h + 'px';
+    // Buttons whose arrow points left draw the line from right to left.
+    var back = el.matches('.cv-bk,#prev');
     if (rad >= h / 2 - 1 || el.matches('.cv-x')) {
       // Pill or circle: inside the edge, or 4px outside it on a red button.
       if (isRed(cs.backgroundColor)) o = -4;
       var a = 1 + o, b = 1 + o, W = w - 1 - o, H = h - 1 - o, r = (H - b) / 2, m = w / 2;
       d = 'M' + m + ' ' + b + 'H' + (W - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (W - r) + ' ' + H + 'H' + (a + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (a + r) + ' ' + b + 'Z';
       if (W - r < m) d = 'M' + m + ' ' + b + 'A' + r + ' ' + r + ' 0 1 1 ' + m + ' ' + H + 'A' + r + ' ' + r + ' 0 1 1 ' + m + ' ' + b + 'Z';
+      if (back) d = 'M' + m + ' ' + b + 'H' + (a + r) + 'A' + r + ' ' + r + ' 0 0 0 ' + (a + r) + ' ' + H + 'H' + Math.max(W - r, a + r) + 'A' + r + ' ' + r + ' 0 0 0 ' + Math.max(W - r, a + r) + ' ' + b + 'Z';
     } else if (bb > 0) {
       // Link that already has an underline: draw over it.
-      sw = bb; var y = h - bb / 2; d = 'M0 ' + y + 'H' + w;
+      sw = bb; var y = h - bb / 2; d = back ? 'M' + w + ' ' + y + 'H0' : 'M0 ' + y + 'H' + w;
     } else {
       // Plain text link: a line just under the text.
       var lh = parseFloat(cs.lineHeight) || 16, y2 = Math.min(h - 1, h / 2 + lh / 2 + 4);
-      d = 'M0 ' + y2 + 'H' + w;
+      d = back ? 'M' + w + ' ' + y2 + 'H0' : 'M0 ' + y2 + 'H' + w;
     }
     path.setAttribute('d', d); s.style.strokeWidth = sw;
   }
