@@ -251,6 +251,10 @@ body>section:not(.hero){z-index:1}
 .wf .fz{display:none}.wf .face6,.wf .hin{animation:none!important;opacity:1}
 @media(prefers-reduced-motion:reduce){.hero{position:relative}.hsp{display:none}.cl div{animation:none}}
 @media(hover:none){header,.wfk,.toast:not(.acc){-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}}
+
+.ic{display:inline-block;width:16px;height:16px;flex:none;vertical-align:middle}
+.ct .links a{display:inline-flex;align-items:center;gap:.25em}.ct .links .ic{width:.6em;height:.6em}
+.ct .foot a{display:inline-flex;align-items:center;gap:var(--s1)}
 </style>
 </head>
 <body>
@@ -274,8 +278,8 @@ body>section:not(.hero){z-index:1}
 <div class="g"><div><h3>Experiencia</h3><ol id="jobs"></ol></div><div><h3>Formación</h3><ol id="edu"></ol></div></div></section>
 
 <section class="ct dark" id="contacto"><p class="m">Contacto</p><h2>¿Hablamos?</h2><p>Busco un puesto de UX/UI Designer o Product Designer. Vivo en Sevilla y puedo trabajar en remoto, en híbrido o en presencial, con incorporación inmediata.</p>
-<div class="links"><a id="li" href="#">LinkedIn ↗</a><a id="be" href="#">Behance ↗</a></div>
-<div class="foot m"><span>José María Bernal</span><a href="#hero">Volver arriba ↑</a></div></section>
+<div class="links"><a id="li" href="#">LinkedIn<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 12.5 12 4M5 3.5h7.5V11"/></svg></a><a id="be" href="#">Behance<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 12.5 12 4M5 3.5h7.5V11"/></svg></a></div>
+<div class="foot m"><span>José María Bernal</span><a href="#hero">Volver arriba<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg></a></div></section>
 
 <script src="shared/data.js"></script>
 <script src="shared/mix.js"></script>
@@ -319,7 +323,7 @@ document.getElementById('proyectos').innerHTML=J.order.map((k,i)=>{const p=J.P[k
  return `<section class="pj ${cls}" id="p-${k}" data-k="pj"><div class="top"><span class="m">${e(p.field)}, ${p.year}</span><p class="m">${e(p.short)}</p></div>
  <h2 aria-label="${e(p.name)}">${(()=>{let j=0;return p.name.toUpperCase().split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="c" style="--i:${j++}">${e(c)}</span>`).join('')}</span>`).join(' ')})()}</h2>
  ${pick[k].map((f,j)=>`<button class="fl f${j}" type="button" data-open="${k}" data-sp="${[.18,-.22,.32][j]}" aria-label="Abrir ${e(p.name)}" style="--r:${[-4,5,-2][j]}deg"><img src="img/${f}.webp" alt="${e(p.name)}: ${e(p.tag)}" loading="lazy"></button>`).join('')}
- <button class="go m" type="button" data-open="${k}">Ver proyecto</button></section>`}).join('');
+ <button class="go m" type="button" data-open="${k}">Ver proyecto<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M5.5 3l5 5-5 5"/></svg></button></section>`}).join('');
 const fitPj=()=>{const hs=[...document.querySelectorAll('.pj h2')];hs.forEach(x=>{x.style.fontSize='';x.style.lineHeight=''});const base=parseFloat(getComputedStyle(hs[0]).fontSize);let k=1;hs.forEach(x=>{const lim=x.clientWidth;x.querySelectorAll('.wd').forEach(w=>{const ww=w.getBoundingClientRect().width;if(ww>lim)k=Math.min(k,lim/ww)})});if(k<1){const s=Math.floor(base*k/8)*8||Math.floor(base*k);hs.forEach(x=>{x.style.fontSize=s+'px';x.style.lineHeight=s+'px'})}};fitPj();document.fonts.ready.then(fitPj);addEventListener('resize',fitPj);
 
 // specialties on a ring
