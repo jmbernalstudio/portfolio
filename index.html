@@ -160,7 +160,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .job .bd p{margin:0 0 var(--s2);max-width:60ch;opacity:.85}
 .job .bd h4{margin:var(--s2) 0 var(--s1);font-size:var(--t5);line-height:var(--l5);font-weight:var(--w-strong)}
 .job .bd ul{margin:0 0 var(--s2);padding-left:var(--s2)}
-.job .bd .tech{font:var(--w-text) var(--t6)/var(--l6) var(--f-text);letter-spacing:.02em;opacity:.65;padding-bottom:var(--s3)}
+.job .bd .tech{display:flex;flex-wrap:wrap;gap:var(--s1);list-style:none;margin:var(--s3) 0 0;padding:0 0 var(--s3)}
+.job .bd .tech li{display:inline-flex;align-items:center;min-height:32px;padding:0 var(--s2);border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font:var(--w-strong) 12px/16px var(--f-text);letter-spacing:.06em;text-transform:uppercase}
 /* contact */
 .ct{min-height:110svh;padding:var(--sec) var(--side) var(--s12);overflow:hidden}
 .ct h2{font-size:var(--t2);max-width:9ch;position:relative;z-index:7}
@@ -183,7 +184,7 @@ html .cv-meta dd{font-weight:var(--w-strong)}
 @media(max-width:760px){#tp,#ts{stroke-width:4}#th{stroke-width:8}header{gap:var(--s2);padding-left:var(--s2)}header nav{gap:var(--s2)}.hero{gap:var(--s6)}.facts6{flex-direction:column;gap:var(--s1)}
  .pj h2{font-size:22vw;margin-top:var(--s6)}.pj .f0{width:58vw;left:4vw;top:50%}.pj .f1{width:38vw;right:4vw;top:64%}.pj .f2{width:30vw;right:30vw;top:76%}
  .map .nd{width:96px}.map .nd b{font-size:var(--t6);line-height:var(--l6)}.map .nd .m{display:none}
- .ab .more{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}}
+ .ab .more{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}.job .bd ul:not(.tech){padding-left:var(--s3)}}
 @media(max-width:760px){header{left:var(--s2);right:var(--s2);width:auto;max-width:none;justify-content:space-between}header nav{flex:1;justify-content:center}}
 @media(max-width:760px){header nav{gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}}
 @media(max-width:399px){header nav a[href="#sobre-mi"],header .sep{display:none}}
@@ -309,7 +310,8 @@ const ul=a=>'<ul>'+a.map(x=>`<li>${e(x)}</li>`).join('')+'</ul>';
 const keys=/^(ux\/ui|designer|frontend|construyen)/i;
 document.getElementById('lead').innerHTML=LI.lead.split(/\s+/).map(w=>keys.test(w)?`<span class="k">${e(w)}</span>`:e(w)).join(' ');
 document.getElementById('more').innerHTML=LI.more.map(p=>`<p>${e(p)}</p>`).join('');
-document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div>${j.p.map(p=>`<p>${e(p)}</p>`).join('')}${j.l?ul(j.l):''}${j.s?j.s.map(x=>`<h4>${e(x.h)}</h4>${ul(x.l)}<p class="tech">${e(x.t)}</p>`).join(''):''}${j.t?`<p class="tech">${e(j.t)}</p>`:''}</div></div></li>`).join('');
+const tg=t=>`<ul class="tech">${t.split(/\s*·\s*/).map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
+document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div>${j.p.map(p=>`<p>${e(p)}</p>`).join('')}${j.l?ul(j.l):''}${j.s?j.s.map(x=>`<h4>${e(x.h)}</h4>${ul(x.l)}${tg(x.t)}`).join(''):''}${j.t?tg(j.t):''}</div></div></li>`).join('');
 const EDX=['Bootcamp intensivo de diseño UX/UI y de producto, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020. Nota media de 9,0 sobre 10.'];
 document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b><em>${e(s.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
 document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(build,750)}));
