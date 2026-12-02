@@ -17,11 +17,11 @@
     '.cv-x{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:48px;height:48px;margin-right:-12px;color:var(--cvi);transition:color .2s}' +
     '.cv-x svg{width:20px;height:20px}' +
     '.cv-x:focus-visible,.cv-bar .lg:focus-visible,.cv-wa:focus-visible,.cv-bk:focus-visible{outline:2px solid var(--cva);outline-offset:4px}' +
-    '.cv-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;padding:96px var(--cvside) 96px;align-items:end}' +
-    '.cv-head h2{font-family:var(--cv-font,inherit);margin:0}' +
-    '.cv-head .d{margin:24px 0 0;max-width:56ch}' +
+    '.cv-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;padding:96px var(--cvside) 96px;align-items:start}' +
+    '.cv-head h2{grid-column:1/-1;font-family:var(--cv-font,inherit);margin:0 0 -24px}' +
+    '.cv-head .d{margin:0;max-width:56ch}' +
     '.cv-head .n{margin:16px 0 0;opacity:.6}' +
-    '.cv-side{display:grid;gap:32px;align-content:end}' +
+    '.cv-side{display:grid;gap:32px;align-content:start}' +
     '.cv-meta{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 48px;margin:0}' +
     '.cv-meta dt{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:8px}' +
     '.cv-meta dd{margin:0;font-weight:800}' +
@@ -47,7 +47,7 @@
     var usePage = document.documentElement.dataset.cvTheme === 'page';
     if (!usePage) { V.style.setProperty('--cvb', p.pal.bg); V.style.setProperty('--cvi', p.pal.ink); V.style.setProperty('--cvs', p.pal.soft); V.style.setProperty('--cva', p.pal.acc); }
     V.innerHTML = '<div class="cv-bar"><div class="l"><a class="lg" href="index.html" aria-label="Inicio">' + J.svg('currentColor') + '</a><a class="cv-bk m" href="proyectos.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>Proyectos</a></div><div class="r"><a class="cv-wa m" href="' + wa(p.name) + '" target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a><button class="cv-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div></div>' +
-      '<div class="cv-head"><div><h2 id="cvT">' + esc(p.name) + '</h2><p class="d">' + esc(p.d) + '</p>' + (p.note ? '<p class="n">' + esc(p.note) + '</p>' : '') + '</div>' +
+      '<div class="cv-head"><h2 id="cvT">' + esc(p.name) + '</h2><div><p class="d">' + esc(p.d) + '</p>' + (p.note ? '<p class="n">' + esc(p.note) + '</p>' : '') + '</div>' +
       '<div class="cv-side"><dl class="cv-meta"><div><dt>Disciplinas</dt><dd>' + esc(p.field) + '</dd></div><div><dt>Herramientas</dt><dd>' + esc(p.tool) + '</dd></div></dl>' +
       (p.tags ? '<ul class="cv-tags" aria-label="Etiquetas">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
       '<div class="cv-imgs">' + p.imgs.map(function (s, i) { var a = s.split(':'), d = a[1].split('x'); return '<img src="img/' + a[0] + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + esc(p.name) + ', lámina ' + (i + 1) + ' de ' + p.imgs.length + '"' + ' loading="eager" decoding="async">'; }).join('') + '</div>';
