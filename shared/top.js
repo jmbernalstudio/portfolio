@@ -8,7 +8,6 @@
     'opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.25,1,.5,1),bottom .4s cubic-bezier(.25,1,.5,1),background-color .2s}' +
     '.totop.show{opacity:1;transform:none;pointer-events:auto}' +
     '.totop svg{width:16px;height:16px}' +
-    '@media(hover:hover){.totop:hover{background:#ff5a4f}}' +
     '.totop:focus-visible{outline:2px solid var(--acc,#FF2D20);outline-offset:4px}';
   document.head.appendChild(css);
 
