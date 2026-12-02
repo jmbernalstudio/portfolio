@@ -12,10 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ease:cubic-bezier(.2,.8,.15,1);--bg:#121212;--on:#F1ECE3;--acc:#FF2D20;
- --t2:clamp(48px,8vw,144px);--t3:clamp(24px,3vw,48px);--t4:20px;--l4:32px;--t5:16px;--l5:24px;--t6:12px;--l6:16px;
+ --t2:112px;--l2:112px;--t3:40px;--l3:48px;--t4:24px;--l4:32px;--t5:16px;--l5:24px;--t6:12px;--l6:16px;
  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--side:48px;
- --f:"Manrope",system-ui,sans-serif;--f-text:var(--f);--f-display:var(--f);--w-text:400;--w-strong:800;--w-display:800;--d-track:-.055em;--d-lh:.92;--d-case:none;--d-stretch:100%;--lab-track:.1em}
-@media(max-width:760px){:root{--t4:16px;--l4:24px;--side:32px}}
+ --f:"Manrope",system-ui,sans-serif;--f-text:var(--f);--f-display:var(--f);--w-text:400;--w-strong:800;--w-display:800;--d-track:-.055em;--d-lh:var(--l2);--d-case:none;--d-stretch:100%;--lab-track:.1em}
+@media(max-width:1099px){:root{--t2:80px;--l2:80px;--t3:32px;--l3:40px;--t4:20px;--l4:32px}}
+@media(max-width:760px){:root{--t2:48px;--l2:48px;--t3:24px;--l3:32px;--t4:16px;--l4:24px;--side:32px}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:400 var(--t4)/var(--l4) var(--f);overflow:hidden;overscroll-behavior:none}
@@ -58,7 +59,7 @@ main{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto}
 .hint.gone{opacity:0}
 @media(hover:none){.hint .hk{display:none}}@media(hover:hover){.hint .ht{display:none}}
 @media(max-width:760px){.info{grid-template-columns:1fr;gap:var(--s3)}.ctl{justify-content:space-between}}
-@media(max-height:620px){.info h1{font-size:var(--t3)}}
+@media(max-height:620px){.info h1{font-size:var(--t3);line-height:var(--l3)}}
 .vback{display:none}
 /* case viewer, same scale */
 html .cv{font:var(--w-text) var(--t4)/var(--l4) var(--f-text)}
