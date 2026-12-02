@@ -7,10 +7,10 @@
     '.cv:focus{outline:none}' +
     '.cv *{box-sizing:border-box;min-width:0}' +
     '.cv{--cvside:var(--side,48px)}' +
-    '.cv-bar{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;height:72px;padding:0 var(--cvside);background:var(--cvb);border-bottom:1px solid rgb(241 236 227 / .12)}' +
+    '.cv-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--cvside);background:var(--cvb);border-bottom:1px solid rgb(241 236 227 / .12)}' +
     '.cv-bar .lg{display:inline-flex;align-items:center;height:48px;color:var(--cvi)}' +
     '.cv-bar .lg svg{width:40px;height:20px;display:block}' +
-    '.cv-bar .r{display:flex;align-items:center;gap:16px;justify-self:end}.cv-bk{justify-self:start}.cv-bar .lg{justify-self:center}' +
+    '.cv-bar .r,.cv-bar .l{display:flex;align-items:center;gap:16px}.cv-bar .l{gap:32px}' +
     '.cv-bk{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--cvi);text-decoration:none;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.cv-bk svg{width:20px;height:20px;margin-left:-4px}' +
     '.cv-wa{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 24px;border-radius:999px;background:var(--cva);color:#121212;text-decoration:none;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}' +
     '.cv-wa:hover{background:var(--cvi)}' +
@@ -29,9 +29,9 @@
     '.cv-tags li{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}' +
     '.cv-imgs{display:grid;gap:0;margin:0 calc(-1 * var(--cvpad,0px))}' +
     '.cv-imgs img{display:block;width:100%;height:auto}' +
-    '@media(max-width:760px){.cv-head{grid-template-columns:1fr;padding:64px var(--cvside) 64px}.cv-bar{height:64px;padding:0 16px}.cv-bar .r{gap:4px}.cv-wa{padding:0 16px}.cv-bk,.cv-wa{letter-spacing:.04em}.cv-x{margin-right:-8px}}' +
+    '@media(max-width:760px){.cv-head{grid-template-columns:1fr;padding:64px var(--cvside) 64px}.cv-bar{height:64px;padding:0 16px}.cv-bar .l{gap:16px}.cv-bar .r{gap:4px}.cv-wa{padding:0 16px}.cv-bk,.cv-wa{letter-spacing:.04em}.cv-x{margin-right:-8px}}' +
     '.cv-bar a,.cv-bar button,.cv-bar svg{flex:none}' +
-    '@media(max-width:359px){.cv-bk svg{display:none}.cv-bar{grid-template-columns:auto 1fr auto}}' +
+    '@media(max-width:359px){.cv-bk svg{display:none}}' +
     '@media(prefers-reduced-motion:reduce){.cv{animation:none}}' +
     '.vback{display:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -46,7 +46,7 @@
     var p = J.P[k], o = J.order, n = o[(o.indexOf(k) + 1) % o.length];
     var usePage = document.documentElement.dataset.cvTheme === 'page';
     if (!usePage) { V.style.setProperty('--cvb', p.pal.bg); V.style.setProperty('--cvi', p.pal.ink); V.style.setProperty('--cvs', p.pal.soft); V.style.setProperty('--cva', p.pal.acc); }
-    V.innerHTML = '<div class="cv-bar"><a class="cv-bk m" href="proyectos.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>Proyectos</a><a class="lg" href="index.html" aria-label="Inicio">' + J.svg('currentColor') + '</a><div class="r"><a class="cv-wa m" href="' + wa(p.name) + '" target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a><button class="cv-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div></div>' +
+    V.innerHTML = '<div class="cv-bar"><div class="l"><a class="lg" href="index.html" aria-label="Inicio">' + J.svg('currentColor') + '</a><a class="cv-bk m" href="proyectos.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5"/></svg>Proyectos</a></div><div class="r"><a class="cv-wa m" href="' + wa(p.name) + '" target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp">Hablemos</a><button class="cv-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div></div>' +
       '<div class="cv-head"><h2 id="cvT">' + esc(p.name) + '</h2><div><p class="d">' + esc(p.d) + '</p>' + (p.note ? '<p class="n">' + esc(p.note) + '</p>' : '') + '</div>' +
       '<div class="cv-side"><dl class="cv-meta"><div><dt>Disciplinas</dt><dd>' + esc(p.field) + '</dd></div><div><dt>Herramientas</dt><dd>' + esc(p.tool) + '</dd></div></dl>' +
       (p.tags ? '<ul class="cv-tags" aria-label="Etiquetas">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
