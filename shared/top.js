@@ -17,8 +17,8 @@
   b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M3 10.5 8 5.5l5 5"/></svg>';
   document.body.appendChild(b);
 
-  var V = document.querySelector('.cv'), chip = document.querySelector('.wfk');
-  function inCase() { return V && !V.hidden; }
+  var V, chip = document.querySelector('.wfk');
+  function inCase() { V = document.querySelector('.cv'); return V && !V.hidden; }
   function update() {
     var on = inCase() ? V.scrollTop > innerHeight * .8 : home && scrollY > innerHeight * 1.5;
     b.classList.toggle('show', on);
@@ -27,9 +27,9 @@
     if (!inCase() && chip && chip.classList.contains('show')) y = 16 + chip.offsetHeight + 8;
     b.style.setProperty('--tb', y + 'px');
   }
-  addEventListener('scroll', update, { passive: true });
+  // Capture catches scrolling inside the project view as well as the page.
+  document.addEventListener('scroll', update, { capture: true, passive: true });
   addEventListener('resize', update);
-  if (V) V.addEventListener('scroll', update, { passive: true });
   document.addEventListener('cv:open', function () { requestAnimationFrame(update); });
   document.addEventListener('cv:close', function () { requestAnimationFrame(update); });
   if (chip && window.ResizeObserver) new ResizeObserver(update).observe(chip);
