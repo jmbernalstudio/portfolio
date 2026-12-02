@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-pal="tinta">
+<html lang="es" data-cv-theme="page" data-pal="tinta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -171,11 +171,9 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .vback{display:none}
 /* case viewer, same scale */
 html .cv{font:var(--w-text) var(--t4)/var(--l4) var(--f-text)}
-html .cv-bar strong{font-size:var(--t5);font-weight:var(--w-strong)}
-html .cv-x{font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;padding:0 var(--s3);min-height:48px}
 html .cv-head h2,html .cv-next strong{font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t2);letter-spacing:var(--d-track);line-height:var(--d-lh);text-transform:var(--d-case)}
 html .cv-head .d{margin-top:var(--s3)}
-html .cv-head .n,html .cv-meta,html .cv-meta dt{font-size:var(--t5);line-height:var(--l5)}
+html .cv-head .n,html .cv-meta dd{font-size:var(--t5);line-height:var(--l5)}
 html .cv-meta dd{font-weight:var(--w-strong)}
 @media(max-width:1099px){.row6{flex-direction:column;align-items:flex-start}
  .pj{min-height:100svh;padding-bottom:var(--s16)}.pj .top{flex-direction:column;gap:var(--s2)}.pj .top p{text-align:left}.pj .f0{width:44vw;left:6vw;top:48%}.pj .f1{width:30vw;right:6vw;top:58%}.pj .f2{width:24vw;right:32vw;top:74%}.pj .go{bottom:var(--s4);left:var(--side);right:var(--side);justify-content:space-between}
@@ -225,6 +223,7 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 .toast{position:fixed;left:50%;bottom:calc(var(--s12) + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);z-index:90;background:#121212;color:#F1ECE3;padding:var(--s2) var(--s3);border-radius:999px;opacity:0;transition:opacity .3s,transform .5s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.acc{background:var(--acc);color:#121212}
+:root{--cvb:#F1ECE3;--cvi:#121212;--cvs:#5c5a55;--cva:#FF4F1F}
 </style>
 </head>
 <body>

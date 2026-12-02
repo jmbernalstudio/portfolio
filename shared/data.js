@@ -10,6 +10,7 @@ window.JM = {
   order: ['juntos', 'bego', 'aznalcollar', 'isotipo'],
   P: {
     juntos: {
+      tags: ["Netflix", "UX UI", "UI design", "UX design", "Case study", "Product design", "Mobile app", "Smart TV", "Streaming", "Concept"],
       name: 'Juntos', sub: 'Concepto de función para Netflix', tag: 'Elegir qué ver entre todos, desde el mismo sofá.',
       year: '2026', field: 'UX/UI, producto', tool: 'Figma', cover: 'juntos-01', thumb: 'juntos-05',
       pal: { bg: '#0A0A0A', ink: '#F4F4F4', soft: '#A8A8A8', acc: '#E50914' },
@@ -19,6 +20,7 @@ window.JM = {
       imgs: ['juntos-01:1600x1262','juntos-02:1600x713','juntos-03:1600x868','juntos-04:1600x1481','juntos-05:1600x1116','juntos-06:1600x896','juntos-07:1600x1418','juntos-08:1600x567','juntos-09:1600x759','juntos-10:1600x1033','juntos-11:1600x458']
     },
     bego: {
+      tags: ["UI/UX", "App design", "Figma", "Mobile app", "Web design", "UI design", "User experience"],
       name: 'Bego', sub: 'App de salud mental', tag: 'Apoyo para momentos de ansiedad.',
       year: '2024', field: 'App y web, UX/UI', tool: 'Figma', cover: 'bego-01', thumb: 'bego-03',
       pal: { bg: '#EAF1FF', ink: '#10246B', soft: '#3D4F86', acc: '#10246B' },
@@ -28,6 +30,7 @@ window.JM = {
       imgs: ['bego-01:1440x1000','bego-02:1440x848','bego-03:1440x1390','bego-04:1440x907','bego-05:1440x907','bego-06:1440x907','bego-07:1440x907','bego-08:1440x907','bego-09:1440x907','bego-10:1440x907','bego-11:1440x1570','bego-12:1440x907','bego-13:1440x379','bego-14:1440x379']
     },
     aznalcollar: {
+      tags: ["Concept kit", "Football", "Soccer", "Football design", "Soccer jersey", "Football kit", "Jersey", "Sports"],
       name: 'C.D. Aznalcóllar', sub: 'Camiseta 23/24', tag: 'Diseño de camiseta, fotografía y edición.',
       year: '2024', field: 'Diseño textil y fotografía', tool: 'Photoshop', cover: 'azn-photo-2', thumb: 'azn-photo-1',
       pal: { bg: '#FFFFFF', ink: '#0D47A8', soft: '#4B5E86', acc: '#0D47A8' },
@@ -37,6 +40,7 @@ window.JM = {
       imgs: ['aznalcollar-01:1440x1001','aznalcollar-02:1440x1001','aznalcollar-03:1440x1001','aznalcollar-04:1440x1001','aznalcollar-05:1440x380','aznalcollar-06:1440x379']
     },
     isotipo: {
+      tags: ["Identidad visual", "Branding", "Adobe Illustrator", "Logo design", "Visual identity", "Brand design", "Logo", "Identity"],
       name: 'Isotipo', sub: 'Identidad visual propia', tag: 'La J y la M de mi nombre en un solo emblema.',
       year: '2024', field: 'Identidad visual', tool: 'Illustrator', cover: 'isotipo-01', thumb: 'isotipo-04',
       pal: { bg: '#0047FF', ink: '#FFFFFF', soft: '#D5E0FF', acc: '#FF62D3' },
