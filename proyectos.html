@@ -21,7 +21,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:400 var(--t4)/var(--l4) var(--f);overflow:hidden;overscroll-behavior:none}
 a{color:inherit}
 .m{font:800 var(--t6)/var(--l6) var(--f);letter-spacing:var(--lab-track);text-transform:uppercase}
-header{position:fixed;left:0;right:0;top:var(--s2);margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:50;display:flex;align-items:center;gap:var(--s4);padding:var(--s1) var(--s1) var(--s1) var(--s3);background:#1E1E1E;color:#F1ECE3;border-radius:999px;box-shadow:0 8px 32px -16px rgb(0 0 0 / .8)}
+header{position:fixed;left:0;right:0;top:var(--s2);margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:50;display:flex;align-items:center;gap:var(--s4);padding:var(--s1) var(--s3);background:#1E1E1E;color:#F1ECE3;border-radius:999px;box-shadow:0 8px 32px -16px rgb(0 0 0 / .8)}
 header svg{width:32px;height:16px;display:block}
 #logo{display:inline-flex;align-items:center;min-height:40px}
 header nav{display:flex;gap:var(--s3)}
@@ -30,8 +30,6 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
 .hcta:hover{background:#F1ECE3}
-@media(max-width:760px){header{left:var(--s2);right:var(--s2);width:auto;max-width:none;justify-content:space-between;gap:var(--s2);padding-left:var(--s2)}header nav{flex:1;justify-content:center;gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}}
-@media(max-width:399px){header nav a[href$="#sobre-mi"]{display:none}}
 
 /* stage */
 main{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto}
@@ -72,7 +70,7 @@ html .cv-head .n,html .cv-meta dd{font-size:var(--t5);line-height:var(--l5)}
 </style>
 </head>
 <body>
-<header><a id="logo" href="index.html" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html" aria-current="page">Proyectos</a><a href="index.html#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="index.html#contacto">Hablemos</a></header>
+<header><a id="logo" href="index.html" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html" aria-current="page">Proyectos</a></nav></header>
 <main>
  <div class="stage" id="stage" aria-roledescription="carrusel" aria-label="Proyectos"><div class="ring" id="ring"></div><p class="hint m" id="hint"><span class="hk">Arrastra o usa las flechas</span><span class="ht">Desliza para ver más</span></p></div>
  <div class="info">

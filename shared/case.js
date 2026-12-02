@@ -10,9 +10,12 @@
     '.cv-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--cvside);background:var(--cvb);border-bottom:1px solid rgb(241 236 227 / .12)}' +
     '.cv-bar .lg{display:inline-flex;align-items:center;height:48px;color:var(--cvi)}' +
     '.cv-bar .lg svg{width:40px;height:20px;display:block}' +
+    '.cv-bar .r{display:flex;align-items:center;gap:16px}' +
+    '.cv-wa{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 24px;border-radius:999px;background:var(--cva);color:#121212;text-decoration:none;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}' +
+    '.cv-wa svg{width:16px;height:16px;flex:none}.cv-wa:hover{background:var(--cvi)}' +
     '.cv-x{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:48px;height:48px;margin-right:-12px;color:var(--cvi);transition:color .2s}' +
     '.cv-x svg{width:20px;height:20px}.cv-x:hover,.cv-bar .lg:hover{color:var(--cva)}' +
-    '.cv-x:focus-visible,.cv-bar .lg:focus-visible{outline:2px solid var(--cva);outline-offset:4px}' +
+    '.cv-x:focus-visible,.cv-bar .lg:focus-visible,.cv-wa:focus-visible{outline:2px solid var(--cva);outline-offset:4px}' +
     '.cv-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px;padding:96px var(--cvside) 96px;align-items:end}' +
     '.cv-head h2{font-family:var(--cv-font,inherit);margin:0}' +
     '.cv-head .d{margin:24px 0 0;max-width:56ch}' +
@@ -35,11 +38,12 @@
   var back = document.createElement('a'); back.className = 'vback'; back.href = 'index.html'; back.textContent = 'Todas las versiones';
   document.body.appendChild(back);
   var last = null;
+  function wa(name) { return 'https://wa.me/34689678247?text=' + encodeURIComponent('Hola, José María. He visto tu proyecto ' + name + ' en tu portfolio y me gustaría hablar contigo.'); }
   function render(k) {
     var p = J.P[k], o = J.order, n = o[(o.indexOf(k) + 1) % o.length];
     var usePage = document.documentElement.dataset.cvTheme === 'page';
     if (!usePage) { V.style.setProperty('--cvb', p.pal.bg); V.style.setProperty('--cvi', p.pal.ink); V.style.setProperty('--cvs', p.pal.soft); V.style.setProperty('--cva', p.pal.acc); }
-    V.innerHTML = '<div class="cv-bar"><a class="lg" href="#" aria-label="Cerrar y volver">' + J.svg('currentColor') + '</a><button class="cv-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>' +
+    V.innerHTML = '<div class="cv-bar"><a class="lg" href="#" aria-label="Cerrar y volver">' + J.svg('currentColor') + '</a><div class="r"><a class="cv-wa m" href="' + wa(p.name) + '" target="_blank" rel="noopener" aria-label="Hablemos por WhatsApp"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.3A6.6 6.6 0 0 0 2.3 11.2L1.3 14.7l3.6-.9A6.6 6.6 0 1 0 8 1.3Zm3.3 9.3c-.1.4-.8.8-1.2.8-.3 0-.7.1-2.2-.5-1.9-.8-3-2.7-3.1-2.8-.1-.1-.8-1-.8-1.9s.5-1.4.7-1.6c.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.2 0 .4l-.2.4-.3.3c-.1.1-.2.2-.1.4.1.2.6.9 1.2 1.5.8.7 1.4.9 1.6 1 .2.1.3.1.4-.1l.6-.7c.1-.2.3-.2.4-.1l1.3.6c.2.1.3.1.4.2 0 .1 0 .5-.1.9Z"/></svg>Hablemos</a><button class="cv-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div></div>' +
       '<div class="cv-head"><div><h2 id="cvT">' + esc(p.name) + '</h2><p class="d">' + esc(p.d) + '</p>' + (p.note ? '<p class="n">' + esc(p.note) + '</p>' : '') + '</div>' +
       '<div class="cv-side"><dl class="cv-meta"><div><dt>Disciplinas</dt><dd>' + esc(p.field) + '</dd></div><div><dt>Herramientas</dt><dd>' + esc(p.tool) + '</dd></div></dl>' +
       (p.tags ? '<ul class="cv-tags" aria-label="Etiquetas">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
