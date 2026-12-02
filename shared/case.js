@@ -51,28 +51,35 @@
       '<div class="cv-side"><dl class="cv-meta"><div><dt>Disciplinas</dt><dd>' + esc(p.field) + '</dd></div><div><dt>Herramientas</dt><dd>' + esc(p.tool) + '</dd></div></dl>' +
       (p.tags ? '<ul class="cv-tags" aria-label="Etiquetas">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
       '<div class="cv-imgs">' + p.imgs.map(function (s, i) { var a = s.split(':'), d = a[1].split('x'); return '<img src="img/' + a[0] + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + esc(p.name) + ', lámina ' + (i + 1) + ' de ' + p.imgs.length + '"' + ' loading="eager" decoding="async">'; }).join('') + '</div>';
-    V.querySelector('.cv-x').onclick = close;
+    V.querySelector('.cv-x').onclick = function () { close(); };
     var onList = /proyectos\.html$/.test(location.pathname);
     V.querySelector('.cv-bk').onclick = function (e) { e.preventDefault(); close(); };
-    V.querySelector('.lg').onclick = function (e) { if (onList) return; e.preventDefault(); close(); scrollTo(0, 0); };
+    V.querySelector('.lg').onclick = function (e) { if (onList) return; e.preventDefault(); close(function () { scrollTo(0, 0); }); };
   }
+  var cur = null;
   function open(k) {
+    if (!V.hidden && cur === k) return;
+    cur = k;
     if (V.hidden) last = document.activeElement;
     render(k); V.hidden = false; V.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
     V.focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent('cv:open', { detail: k }));
   }
-  function hide() { V.hidden = true; document.documentElement.style.overflow = ''; document.dispatchEvent(new CustomEvent('cv:close')); }
-  function close() {
+  function hide() { cur = null; V.hidden = true; document.documentElement.style.overflow = ''; document.dispatchEvent(new CustomEvent('cv:close')); }
+  function shut(after) {
     hide();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (last && last.focus) last.focus({ preventScroll: true });
+    if (after) after();
+  }
+  function close(after) {
+    if (window.JMTR) JMTR.run(JMTR.page, function () { shut(after); }); else shut(after);
   }
   function route() { var k = location.hash.slice(1); if (J.P[k]) open(k); else if (!V.hidden) hide(); }
   addEventListener('hashchange', route);
   addEventListener('load', function () { setTimeout(function () { J.order.forEach(function (k) { J.P[k].imgs.forEach(function (s) { var im = new Image(); im.decoding = 'async'; im.src = 'img/' + s.split(':')[0] + '.webp'; }); }); }, 1200); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !V.hidden) close(); });
-  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-open]'); if (t) { e.preventDefault(); location.hash = t.dataset.open; } });
-  J.openCase = function (k) { location.hash = k; };
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-open]'); if (t) { e.preventDefault(); J.openCase(t.dataset.open); } });
+  J.openCase = function (k) { if (!J.P[k]) return; var go = function () { location.hash = k; route(); }; if (window.JMTR) JMTR.run(J.P[k].name, go); else go(); };
   route();
 })();
