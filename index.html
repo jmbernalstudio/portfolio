@@ -476,9 +476,13 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
   setTimeout(()=>{toast.classList.toggle('acc',!R.classList.contains('wf'));say(R.classList.contains('wf')?'Así es la web en wireframe, antes del diseño visual.':'De vuelta al diseño final.')},400)};
  chip.addEventListener('click',e=>{const r=chip.getBoundingClientRect();flip(r.left+r.width/2,r.top+r.height/2)});
  let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-2);
+  if(!live())return;
   if(buf.endsWith('j')||buf==='jm'){chip.classList.remove('hit');void chip.offsetWidth;chip.classList.add('hit')}
   if(buf==='jm'){buf='';flip(innerWidth/2,innerHeight/2)}});
- const show=()=>chip.classList.toggle('show',scrollY>innerHeight*.6||R.classList.contains('wf'));addEventListener('scroll',show,{passive:true});show();
+ // The sketch view starts once the photo is gone: from the "Diseño la interfaz" section on.
+ const sayEl=document.getElementById('say');let from=0;const meas=()=>{from=sayEl.getBoundingClientRect().top+scrollY-innerHeight*.5};meas();addEventListener('resize',meas);addEventListener('load',meas);
+ const live=()=>scrollY>=from||R.classList.contains('wf');
+ const show=()=>chip.classList.toggle('show',live());addEventListener('scroll',show,{passive:true});show();
  console.log('%cSi estás leyendo esto, hablamos el mismo idioma.','font:800 20px/1.4 Manrope,sans-serif;color:#FF2D20');
  console.log('%cEsta web está hecha con HTML, CSS y JavaScript, sin plantillas ni frameworks, y todo el espaciado va en múltiplos de 8.\n¿Buscas a alguien que diseñe la interfaz y también sepa construirla? Escríbeme: '+C.linkedin,'font:400 14px/1.6 Manrope,sans-serif');}
 }
