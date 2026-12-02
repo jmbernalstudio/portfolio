@@ -142,7 +142,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .ab .lead .k{color:var(--acc);font-style:var(--acc-style)}
 .ab .more{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);margin:var(--s6) 0 0}
 .cl{background:var(--ink);color:var(--bg);overflow:hidden;padding:var(--s2) 0;margin:var(--s12) calc(-1 * var(--side));transform:rotate(-2deg) scale(1.04);transition:background .5s,color .5s}
-.cl div{display:flex;white-space:nowrap;font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t3);letter-spacing:calc(var(--d-track) * .6);line-height:var(--l3);will-change:transform;text-transform:var(--d-case)}
+.cl div{display:flex;white-space:nowrap;width:max-content;animation:band 60s linear infinite;will-change:transform;font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t3);letter-spacing:calc(var(--d-track) * .6);line-height:var(--l3);will-change:transform;text-transform:var(--d-case)}
+@keyframes band{to{transform:translate3d(var(--bw,-25%),0,0)}}
 .cl span{padding-right:.6em}.cl i svg{display:inline-block;width:.62em;height:.62em;vertical-align:.02em}.cl i{font-style:var(--acc-style);color:var(--acc)}
 .ab .g{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s8)}
 .ab h3{font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;margin:0 0 var(--s2)}
@@ -233,14 +234,28 @@ header,.wfk,.toast:not(.acc){background-color:rgb(18 18 18 / .8);background-imag
 .wfk:hover{background-color:rgb(40 40 40 / .64)}
 .wf .wfk{background:var(--acc);-webkit-backdrop-filter:none;backdrop-filter:none}.wf .wfk:hover{background:#ff5a4f}
 
-/* hero zoom: the face grows to fill the screen while the hero stays pinned */
+/* hero zoom: the face grows to fill the screen while the hero stays pinned.
+   Driven by the scroll position on the compositor (scroll-driven animations); older browsers scrub the same keyframes from JS. */
 .hero{position:sticky;top:0;z-index:0;overflow:hidden}
 body>section:not(.hero){z-index:1}
 .hsp{height:110svh}
-.fz{position:absolute;z-index:2;overflow:hidden;background:var(--acc);pointer-events:none;visibility:hidden}
-.fz img{position:absolute;left:0;top:0;max-width:none;display:block;filter:contrast(1.1)}
-.wf .fz{display:none}
-@media(prefers-reduced-motion:reduce){.hero{position:relative}.hsp{display:none}}
+.hin{display:flex;flex-direction:column;gap:inherit}
+.fz{position:absolute;left:0;top:0;width:100%;height:100svh;z-index:2;overflow:hidden;background:var(--acc);pointer-events:none;opacity:0;contain:strict}
+.fz img{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);max-width:none;display:block;transform-origin:0 0;filter:contrast(1.1)}
+@keyframes fzc{from{clip-path:inset(var(--c0))}to{clip-path:inset(0 0 0 0 round 0px)}}
+@keyframes fzi{from{transform:var(--i0)}to{transform:none}}
+@keyframes fzo{0%{opacity:0}1%,100%{opacity:1}}
+@keyframes fzf{0%{opacity:1}1%,100%{opacity:0}}
+@keyframes fzt{0%{opacity:1}55%,100%{opacity:0}}
+.zm .fz{animation:fzc 1s ease-in-out both,fzo 1s linear both}
+.zm .fz img{animation:fzi 1s ease-in-out both}
+.zm .face6{animation:fzf 1s linear both}
+.zm .hin{animation:fzt 1s linear both}
+@supports (animation-timeline:scroll()){.zm :is(.fz,.fz img,.face6,.hin){animation-timeline:scroll(root);animation-range:0px 110vh}}
+.zm.js :is(.fz,.fz img,.face6,.hin){animation-play-state:paused;animation-delay:calc(var(--zp,0) * -1s)}
+.wf .fz{display:none}.wf .face6,.wf .hin{animation:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.hero{position:relative}.hsp{display:none}.cl div{animation:none}}
+@media(hover:none){header,.wfk,.toast:not(.acc){-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}}
 </style>
 </head>
 <body>
@@ -249,8 +264,8 @@ body>section:not(.hero){z-index:1}
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
-<p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
-<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>De Sevilla, en remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></section>
+<div class="hin"><p class="s6" aria-hidden="true">Soy José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
+<div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>De Sevilla, en remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos</a><a class="b2" href="#contacto">Contacto</a></div></div></div></section>
 <div class="hsp" aria-hidden="true"></div><div class="card6" aria-hidden="true"><img src="img/jose-cut.webp" alt=""></div>
 
 <section class="say dark" id="say" data-k="say"><h2 id="sayh">Diseño la interfaz<br><span class="a">y también</span><br>la construyo.</h2><p>Wireframes, prototipos y componentes responsive en Figma, pensados desde el principio para llevarse a HTML y CSS.</p></section>
@@ -399,16 +414,19 @@ function build(){
  TAB=[];for(let l=0;l<=LEN;l+=8){const p=tp.getPointAtLength(l);TAB.push([l,p.x,p.y])}
  dots.innerHTML=D.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${mob?4.5:5.5}"/>`).join('');
  DOTS=[...dots.children].map((c,i)=>{let best=0,bd=1e9;for(const t of TAB){const q=(t[1]-D[i][0])**2+(t[2]-D[i][1])**2;if(q<bd){bd=q;best=t[0]}}return[c,best]});
+ measure();
 }
 // the line is drawn up to the first point that is still below the reading line
 function lenAt(y){for(const t of TAB)if(t[2]>y)return t[0];return LEN}
 let last=0,maxL=0;
-function frame(){const dh=document.documentElement.scrollHeight,end=Math.max(0,Math.min(1,(scrollY+innerHeight-(dh-innerHeight))/innerHeight)),y=scrollY+innerHeight*(.75+.4*end);
- if(LEN){const L=still?LEN:lenAt(y);maxL+=(L-maxL)*.1;TPS.forEach(e=>e.style.strokeDashoffset=LEN-maxL);
-  DOTS.forEach(([c,l])=>c.classList.toggle('on',maxL>=l-2))}
- const k=Math.round(Math.max(0,Math.min(1,(scrollY+innerHeight*.6-abs(sayh).y)/(abs(sayh).h+innerHeight*.15)))*sws.length);sws.forEach((w,i)=>w.classList.toggle('on',still||i<k));
- if(!still){document.querySelectorAll('.pj .fl').forEach(f=>{const r=f.parentElement.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight*(innerWidth<760?.45:1);f.style.transform=`translateY(${p*f.dataset.sp*innerHeight}px) rotate(${f.style.getPropertyValue('--r')})`});
-  last+=.6;const w=cl.scrollWidth/4;cl.style.transform=`translateX(${-(last%w)}px)`}
+// layout values read once per build/resize, so the frame loop never forces a layout
+let SAY={y:0,h:1},FL=[],lastOff=-1,lastK=-1;
+function measure(){SAY=abs(sayh);FL=[...document.querySelectorAll('.pj .fl')].map(f=>{const r=abs(f.parentElement);return[f,r.y+r.h/2,+f.dataset.sp,f.style.getPropertyValue('--r')]});
+ const w=cl.scrollWidth/4;cl.style.setProperty('--bw',-w+'px');cl.style.animationDuration=(w/36)+'s'}
+function frame(){const dh=document.documentElement.scrollHeight,sy=scrollY,ih=innerHeight,end=Math.max(0,Math.min(1,(sy+ih-(dh-ih))/ih)),y=sy+ih*(.75+.4*end);
+ if(LEN){const L=still?LEN:lenAt(y);maxL+=(L-maxL)*.1;const off=Math.round((LEN-maxL)*2)/2;if(off!==lastOff){lastOff=off;TPS.forEach(e=>e.style.strokeDashoffset=off);DOTS.forEach(([c,l])=>c.classList.toggle('on',maxL>=l-2))}}
+ const k=Math.round(Math.max(0,Math.min(1,(sy+ih*.6-SAY.y)/(SAY.h+ih*.15)))*sws.length);if(k!==lastK){lastK=k;sws.forEach((w,i)=>w.classList.toggle('on',still||i<k))}
+ if(!still){const m=innerWidth<760?.45:1;for(const [f,cy,sp,r] of FL){const c=cy-sy;if(c<-ih||c>2*ih)continue;const p=(c-ih/2)/ih*m;f.style.transform=`translate3d(0,${(p*sp*ih).toFixed(1)}px,0) rotate(${r})`}}
  requestAnimationFrame(frame)}
 
 // hero sentence
@@ -426,22 +444,21 @@ function frame(){const dh=document.documentElement.scrollHeight,end=Math.max(0,M
 addEventListener('resize',()=>setTimeout(build,100));document.fonts.ready.then(()=>setTimeout(build,50));addEventListener('load',build);
 build();frame();
 
-// hero zoom: scroll grows the face until the whole photo fills the screen
-if(!still){const hero=document.getElementById('hero'),s6=hero.querySelector('.s6'),row=hero.querySelector('.row6'),face=hero.querySelector('.face6');
- const ov=document.createElement('div');ov.className='fz';ov.setAttribute('aria-hidden','true');ov.innerHTML='<img src="img/jose-cut-bw.webp" alt="" width="900" height="1250">';hero.appendChild(ov);const im=ov.firstChild;
- let on=false;
- const f=()=>{const W=hero.clientWidth,H=Math.min(hero.clientHeight,innerHeight),p=Math.min(1,Math.max(0,scrollY/(innerHeight*1.1)));
-  if(p>0&&!root.classList.contains('wf')){
-   if(!on){on=true;[s6,row].forEach(el=>{el.style.animation='none';el.style.transform='none'})}
-   const h0=hero.getBoundingClientRect(),fr=face.getBoundingClientRect(),r={x:fr.left-h0.left,y:fr.top-h0.top,w:fr.width,h:fr.height},e=p*p*(3-2*p);
-   const w=r.w+(W-r.w)*e,h=r.h+(H-r.h)*e,cx=r.x+r.w/2+(W/2-r.x-r.w/2)*e,cy=r.y+r.h/2+(H/2-r.y-r.h/2)*e;
-   const s0=w/900,s1=Math.min(h/900,w/560),sc=s0+(s1-s0)*e,iw=900*sc,ih=1250*sc,e2=Math.min(1,e*1.4),y=-.27*ih*(1-e2)+(h-1020*sc)*e2;
-   Object.assign(ov.style,{visibility:'visible',left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px',borderRadius:r.h/2*(1-e)+'px'});
-   Object.assign(im.style,{width:iw+'px',height:ih+'px',transform:`translate(${(w-iw)/2}px,${y}px)`});
-   face.style.visibility='hidden';s6.style.opacity=Math.max(0,1-e*1.8);row.style.opacity=Math.max(0,1-e*2.5);
-  }else if(ov.style.visibility==='visible'){ov.style.visibility='hidden';face.style.visibility='';s6.style.opacity=1;row.style.opacity=1}
-  requestAnimationFrame(f)};
- requestAnimationFrame(f)}
+// hero zoom: work out the start and end frames once; the browser runs the animation from the scroll position
+if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.face6');
+ const ov=document.createElement('div');ov.className='fz';ov.setAttribute('aria-hidden','true');ov.innerHTML='<img src="img/jose-cut-bw.webp" alt="" width="900" height="1250" decoding="async">';hero.appendChild(ov);
+ const geo=()=>{const W=hero.clientWidth,H=ov.clientHeight,h0=hero.getBoundingClientRect(),fr=face.getBoundingClientRect(),x0=fr.left-h0.left,y0=fr.top-h0.top,w0=fr.width,hh=fr.height;if(!w0)return;
+  const s1=Math.min(H/900,W/560),iw=900*s1,ih=1250*s1,il=(W-iw)/2,it=H-1020*s1,s0=w0/900;
+  const st=ov.style;st.setProperty('--c0',`${y0}px ${W-x0-w0}px ${H-y0-hh}px ${x0}px round ${hh/2}px`);
+  st.setProperty('--il',il+'px');st.setProperty('--it',it+'px');st.setProperty('--iw',iw+'px');st.setProperty('--ih',ih+'px');
+  st.setProperty('--i0',`translate(${x0-il}px,${y0-.27*1250*s0-it}px) scale(${s0/s1})`)};
+ const s6=hero.querySelector('.s6');let rz;
+ const ready=()=>{geo();root.classList.add('zm')};
+ if(s6.getAnimations().length)Promise.all(s6.getAnimations().map(a=>a.finished)).then(ready,ready);else ready();
+ document.fonts.ready.then(geo);addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(geo,120)});
+ if(!CSS.supports('animation-timeline','scroll()')){root.classList.add('js');let tk=0;
+  const upd=()=>{tk=0;hero.style.setProperty('--zp',Math.min(.999,Math.max(0,scrollY/(innerHeight*1.1))).toFixed(4))};
+  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});upd()}}
 
 // easter eggs: wireframe view
 {const R=document.documentElement,toast=document.querySelector('.toast'),chip=document.querySelector('.wfk'),tx=chip.querySelector('.tx');let tm;
