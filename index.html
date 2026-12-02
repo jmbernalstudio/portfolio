@@ -64,7 +64,8 @@ section{position:relative}
 #thread circle.on{transform:scale(1)}
 header{position:fixed;left:0;right:0;top:var(--s2);margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:50;display:flex;align-items:center;gap:var(--s4);padding:var(--s1) var(--s1) var(--s1) var(--s3);background:#121212;color:#F1ECE3;border-radius:999px;box-shadow:0 8px 32px -16px rgb(0 0 0 / .6)}
 header svg{width:32px;height:16px;display:block}
-header nav{display:flex;gap:var(--s3)}
+header nav{display:flex;align-items:center;gap:var(--s3)}
+header .sep{width:1px;height:16px;background:currentColor;opacity:.35}
 header nav a{text-decoration:none;white-space:nowrap}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
@@ -186,7 +187,7 @@ html .cv-meta dd{font-weight:var(--w-strong)}
  .ab .more{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:72px 1fr 32px}.job .bd>div{padding-left:0}}
 @media(max-width:760px){header{left:var(--s2);right:var(--s2);width:auto;max-width:none;justify-content:space-between}header nav{flex:1;justify-content:center}}
 @media(max-width:760px){header nav{gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}}
-@media(max-width:399px){header nav a[href="#sobre-mi"]{display:none}}
+@media(max-width:399px){header nav a[href="#sobre-mi"],header .sep{display:none}}
 @media(max-width:400px){header{gap:var(--s1);padding-left:var(--s2)}header nav{gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}.acts6{flex-wrap:wrap}}
 #logo{display:inline-flex;align-items:center;min-height:40px}
 /* tap targets */
@@ -228,7 +229,7 @@ header nav a{display:inline-flex;align-items:center;min-height:40px}
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><defs><pattern id="twist" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:var(--acc)"/><rect width="2.2" height="6" fill="#000" fill-opacity=".26"/><rect x="3.4" width="1.1" height="6" fill="#fff" fill-opacity=".28"/></pattern></defs><path id="ts"/><path id="th"/><path id="tp"/><g id="dots"></g></svg>
-<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
+<header><a id="logo" href="#hero" aria-label="Inicio"></a><nav class="m" aria-label="Secciones"><a href="proyectos.html">Proyectos</a><i class="sep" aria-hidden="true"></i><a href="#sobre-mi">Sobre mí</a></nav><a class="hcta m" href="#contacto">Hablemos</a></header>
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
