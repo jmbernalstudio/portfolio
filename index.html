@@ -139,7 +139,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .cl{background:var(--ink);color:var(--bg);overflow:hidden;padding:var(--s2) 0;margin:var(--s12) calc(-1 * var(--side));transform:rotate(-2deg) scale(1.04);transition:background .5s,color .5s}
 .cl div{display:flex;white-space:nowrap;width:max-content;animation:band 60s linear infinite;will-change:transform;font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t3);letter-spacing:calc(var(--d-track) * .6);line-height:var(--l3);will-change:transform;text-transform:var(--d-case)}
 @keyframes band{to{transform:translate3d(var(--bw,-25%),0,0)}}
-.cl span{padding-right:.6em}.cl i svg{display:inline-block;width:.62em;height:.62em;vertical-align:.02em}.cl i{font-style:var(--acc-style);color:var(--acc)}
+.cl span{padding-right:.6em}.cl .bs{flex:none;align-self:center;width:2px;height:.75em;margin-right:.6em;background:currentColor;opacity:.5}.cl i svg{display:inline-block;width:.62em;height:.62em;vertical-align:.02em}.cl i{font-style:var(--acc-style);color:var(--acc)}
 .ab .g{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s8)}
 .ab h3{font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;margin:0 0 var(--s2)}
 .ab ol{list-style:none;margin:0;padding:0}
@@ -340,7 +340,7 @@ document.getElementById('jobs').innerHTML=LI.jobs.map((j,i)=>`<li class="job"><b
 const EDX=['Bootcamp intensivo de diseño UX/UI y de producto, de febrero a mayo de 2023.','Ciclo Formativo de Grado Superior, de septiembre de 2017 a mayo de 2020. Nota media de 9,0 sobre 10.'];
 document.getElementById('edu').innerHTML=LI.study.map((s,i)=>`<li class="job"><button type="button" aria-expanded="false"><span>${e(s.y)}</span><div><b>${e(s.t)}</b><em>${e(s.c)}</em></div><i class="pl" aria-hidden="true"></i></button><div class="bd"><div><p>${e(EDX[i]||'')}</p></div></div></li>`).join('');
 document.querySelectorAll('.job button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(build,750)}));
-const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<span>Proyectos Frontend para</span>'+LI.clients.map(c=>`<span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"/></svg></i> ${c}</span>`).join('')).join('');
+const cl=document.getElementById('cl');cl.innerHTML=Array(4).fill('<b class="bs" aria-hidden="true"></b><span>Proyectos Frontend para:</span>'+LI.clients.map(c=>`<span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"/></svg></i> ${c}</span>`).join('')).join('');
 document.getElementById('li').href=C.linkedin;document.getElementById('be').href=J.behance;
 
 // reveal
