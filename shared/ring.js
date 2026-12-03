@@ -5,7 +5,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var css = document.createElement('style');
   css.textContent =
-    '.rgl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;fill:none;stroke:var(--ring,var(--acc,#FF2D20));stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.25,1,.5,1)}' +
+    '.rgl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;fill:none;stroke:var(--ring,var(--acc,#FF2D20));stroke-width:2;stroke-linecap:square;stroke-dasharray:1.02;stroke-dashoffset:1.02;transition:stroke-dashoffset .8s cubic-bezier(.25,1,.5,1)}' +
     '.rg-on>.rgl{stroke-dashoffset:0}.ct .links a{--ring:currentColor}';
   document.head.appendChild(css);
 
@@ -40,8 +40,9 @@
     }
     path.setAttribute('d', d); s.style.strokeWidth = sw;
   }
-  function on(el) { fit(el); el.getBoundingClientRect(); requestAnimationFrame(function () { el.classList.add('rg-on'); }); }
-  function off(el) { el.classList.remove('rg-on'); }
+  // A token per element: an off() before the next frame cancels a pending on().
+  function on(el) { var k = el._rg = (el._rg || 0) + 1; fit(el); el.getBoundingClientRect(); requestAnimationFrame(function () { if (el._rg === k) el.classList.add('rg-on'); }); }
+  function off(el) { el._rg = (el._rg || 0) + 1; el.classList.remove('rg-on'); }
   window.JMRING = { on: on, off: off };
 
   document.addEventListener('pointerover', function (e) {
