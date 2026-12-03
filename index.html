@@ -75,7 +75,7 @@ header nav a{text-decoration:none;white-space:nowrap}
 header .hcta{transition:opacity .3s,max-width .5s cubic-bezier(.25,1,.5,1),padding .5s cubic-bezier(.25,1,.5,1),margin .5s cubic-bezier(.25,1,.5,1);max-width:240px;overflow:hidden;white-space:nowrap}
 html.inct header .hcta{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:calc(-1 * var(--s4));pointer-events:none}
 html.back header .hcta{opacity:0}
-header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0}html.inct header nav{justify-content:flex-end}}
+header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0;width:max-content}html.inct header nav{flex:none}}
 @media(max-width:760px){html.inct header .hcta{margin-left:0}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
 .bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 4px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
@@ -512,11 +512,16 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  const loop=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(loop,B.classList.contains('rg-on')?1000:1800)};
  const stop=()=>{clearTimeout(t);window.JMRING&&JMRING.off(B)};
  const d=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px)`;
- const down=()=>{fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();R.classList.add('inct');B.removeAttribute('aria-hidden');B.tabIndex=0;
+ // The bar resizes to its content: apply the new state with no transitions, measure, then animate the width from the old size.
+ const hd=document.querySelector('header');let ht=0;
+ const morph=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
+  const w1=hd.getBoundingClientRect().width,a=H.getBoundingClientRect();hd.style.width=w0+'px';void hd.offsetWidth;
+  hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return a};
+ const down=()=>{fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
   if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on)loop()}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
   if(still){R.classList.remove('inct');return}
-  R.classList.add('back');H.style.transition='none';R.classList.remove('inct');const a=H.getBoundingClientRect();void H.offsetWidth;H.style.transition='';
+  R.classList.add('back');const a=morph(()=>R.classList.remove('inct'));
   const b=B.getBoundingClientRect();fly=B.animate([{transform:'none'},{transform:d(a,b)}],{duration:600,easing:E});
   fly.onfinish=()=>{fly=null;if(!on){B.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=''}}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
