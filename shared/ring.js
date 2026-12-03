@@ -42,6 +42,7 @@
   }
   function on(el) { fit(el); el.getBoundingClientRect(); requestAnimationFrame(function () { el.classList.add('rg-on'); }); }
   function off(el) { el.classList.remove('rg-on'); }
+  window.JMRING = { on: on, off: off };
 
   document.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse') return;
