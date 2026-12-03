@@ -4,7 +4,7 @@
   var home = !/proyectos\.html$/.test(location.pathname);
   var css = document.createElement('style');
   css.textContent =
-    '.totop{position:fixed;right:16px;bottom:calc(var(--tb,16px) + env(safe-area-inset-bottom,0px));z-index:120;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--acc,#FF2D20);color:#121212;cursor:pointer;box-shadow:0 16px 40px -16px rgb(0 0 0 / .6);' +
+    '.totop{position:fixed;right:16px;bottom:calc(var(--tb,16px) + env(safe-area-inset-bottom,0px));z-index:120;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--acc,#FF2D20);color:#121212;cursor:pointer;box-shadow:0 16px 40px -16px rgb(0 0 0 / .6);' +
     'opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.25,1,.5,1),bottom .4s cubic-bezier(.25,1,.5,1),background-color .2s}' +
     '.totop.show{opacity:1;transform:none;pointer-events:auto}' +
     '.totop svg{width:16px;height:16px}' +
