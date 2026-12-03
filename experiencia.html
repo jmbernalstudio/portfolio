@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prueba de experiencia</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:"Manrope",system-ui,sans-serif;--acc:#FF2D20;--ink:#121212;--bg:#F1ECE3;--side:48px;--t4:24px;--l4:32px;--line:rgb(18 18 18 / .14);--e:cubic-bezier(.25,1,.5,1)}
+@media(max-width:1099px){:root{--t4:20px}}
+@media(max-width:760px){:root{--side:16px;--t4:16px;--l4:24px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px var(--f)}
+main{max-width:1100px;margin:0 auto;padding:64px var(--side) 128px 112px}
+@media(max-width:760px){main{padding-left:64px}}
+h1{margin:0 0 8px;font-weight:800;font-size:40px;line-height:48px;letter-spacing:-.04em}
+@media(max-width:760px){h1{font-size:24px;line-height:32px}}
+.cur{margin:0 0 48px;color:var(--acc);font-weight:800}
+h2{margin:64px 0 0;font-weight:800;font-size:24px;line-height:32px;letter-spacing:-.02em}
+.m{font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase}
+
+/* Entry header, same as the site */
+.job{border-top:1px solid var(--line);padding:24px 0 32px}
+.hd{display:grid;grid-template-columns:112px 1fr;gap:16px;font-size:var(--t4);line-height:var(--l4)}
+.hd>span{font-size:16px;opacity:.7}
+.hd b{display:block}.hd em{display:block;font-style:normal;opacity:.7}
+.bd{padding-left:128px;margin-top:24px}
+@media(max-width:760px){.hd{grid-template-columns:72px 1fr}.bd{padding-left:0}}
+.bd p{margin:0 0 16px;max-width:60ch}
+.blk{margin-top:24px}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:12px}
+.bh h4{margin:0;font-size:16px;line-height:24px;font-weight:800}
+time{white-space:nowrap}
+.li{list-style:none;margin:0;padding:0}
+.li li{position:relative}
+.lb{display:none}
+.tech{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0 0;padding:0}
+.tech li{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font:800 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase}
+
+/* 1 Actual, con la fecha aparte */
+[data-v="1"] .bd p{opacity:.85}
+[data-v="1"] .li{padding-left:24px}
+[data-v="1"] .li li{list-style:circle}
+[data-v="1"] time{font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+
+/* 2 Puntos rojos */
+[data-v="2"] .li li{padding-left:24px;margin-bottom:8px}
+[data-v="2"] .li li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--acc)}
+[data-v="2"] .bh{flex-direction:column;align-items:flex-start;gap:4px}
+[data-v="2"] time{order:-1;font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+
+/* 3 Línea corta */
+[data-v="3"] .li li{padding-left:28px;margin-bottom:8px}
+[data-v="3"] .li li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:1.5px;background:currentColor}
+[data-v="3"] time{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;font:800 11px/16px var(--f);letter-spacing:.08em;text-transform:uppercase}
+
+/* 4 Hilo rojo a la izquierda */
+[data-v="4"] .li{border-left:2px solid var(--acc);padding-left:20px}
+[data-v="4"] .li li{margin-bottom:8px}
+[data-v="4"] .li li:last-child{margin-bottom:0}
+[data-v="4"] time{font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+
+/* 5 Filas con separador */
+[data-v="5"] .li li{padding:12px 0;border-top:1px solid var(--line)}
+[data-v="5"] .li li:last-child{border-bottom:1px solid var(--line)}
+[data-v="5"] .bh{justify-content:space-between}
+[data-v="5"] time{font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+
+/* 6 Tarjetas */
+[data-v="6"] .li{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+[data-v="6"] .li li{padding:16px;border-radius:12px;background:rgb(18 18 18 / .05);font-size:15px;line-height:22px}
+@media(max-width:760px){[data-v="6"] .li{grid-template-columns:1fr}}
+[data-v="6"] time{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 11px/16px var(--f);letter-spacing:.08em;text-transform:uppercase}
+
+/* 7 Check rojo */
+[data-v="7"] .li li{padding-left:28px;margin-bottom:8px}
+[data-v="7"] .li li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+[data-v="7"] .bh{gap:8px 12px}
+[data-v="7"] .bh h4::after{content:"";display:inline-block;width:1px;height:16px;margin-left:12px;vertical-align:-3px;background:currentColor;opacity:.35}
+[data-v="7"] time{font-variant-numeric:tabular-nums;opacity:.6}
+
+/* 8 Columna de etiquetas */
+[data-v="8"] .bd{display:grid;grid-template-columns:112px 1fr;gap:16px 16px;padding-left:128px}
+[data-v="8"] .bd>*{grid-column:2}
+[data-v="8"] .lb{display:block;grid-column:1;font:800 12px/24px var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+[data-v="8"] .blk{display:contents}
+[data-v="8"] .bh{grid-column:2;margin:8px 0 0}
+[data-v="8"] .bh time{font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+[data-v="8"] .bd p{margin:0}
+[data-v="8"] .li li{padding-left:16px;margin-bottom:6px}
+[data-v="8"] .li li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:currentColor}
+[data-v="8"] .tech{margin:0}
+@media(max-width:760px){[data-v="8"] .bd{grid-template-columns:1fr;padding-left:0}[data-v="8"] .lb,[data-v="8"] .bd>*{grid-column:1}[data-v="8"] .lb{margin-top:8px}}
+
+/* 9 Línea de tiempo */
+[data-v="9"] .blk{position:relative;padding-left:28px;margin-top:0;padding-top:24px}
+[data-v="9"] .blk::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1.5px;background:var(--line)}
+[data-v="9"] .blk:first-of-type::before{top:30px}
+[data-v="9"] .blk:last-child::before{bottom:auto;height:30px}
+[data-v="9"] .blk:only-of-type::before{display:none}
+[data-v="9"] .blk::after{content:"";position:absolute;left:0;top:30px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+[data-v="9"] .bh{flex-direction:column;align-items:flex-start;gap:0}
+[data-v="9"] time{order:-1;font:800 12px/16px var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+[data-v="9"] .li li{padding-left:16px;margin-bottom:6px}
+[data-v="9"] .li li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:currentColor}
+[data-v="9"] .blk.solo{padding-left:0}[data-v="9"] .blk.solo::before,[data-v="9"] .blk.solo::after{display:none}
+
+/* 10 Descripción grande */
+[data-v="10"] .bd p{font-size:var(--t4);line-height:var(--l4);max-width:34ch;letter-spacing:-.01em}
+[data-v="10"] .li{columns:2;column-gap:32px}
+[data-v="10"] .li li{break-inside:avoid;padding-top:12px;margin-bottom:12px;border-top:2px solid var(--ink);font-size:15px;line-height:22px}
+@media(max-width:760px){[data-v="10"] .li{columns:1}}
+[data-v="10"] time{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--acc);color:var(--ink);font:800 11px/16px var(--f);letter-spacing:.08em;text-transform:uppercase}
+
+/* Version picker (tool) */
+.vp{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgb(18 18 18 / .12),0 8px 24px -12px rgb(0 0 0 / .4)}
+.vp button{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:800 12px/16px var(--f)}
+.vp button[aria-pressed="true"]{background:var(--acc)}
+.vp button:focus-visible{outline:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<nav class="vp" id="vp" aria-label="Versiones"></nav>
+<main>
+<h1>Experiencia y formación</h1>
+<p class="cur" id="cur" aria-live="polite"></p>
+<div id="exp"></div>
+<h2>Formación</h2>
+<div id="edu"></div>
+</main>
+<script>
+(()=>{
+const names=['Actual, con la fecha aparte','Puntos rojos','Línea corta','Hilo rojo a la izquierda','Filas con separador','Tarjetas','Check rojo','Columna de etiquetas','Línea de tiempo','Descripción grande'];
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jobs=[
+ {y:'2024–2026',r:'UX/UI Designer',c:'Inycom · Nunsys Group',p:'Diseño de experiencias e interfaces digitales para proyectos web corporativos, participando desde la definición y estructuración de las soluciones hasta su diseño y posterior implementación.',
+  b:[{l:['Diseño de interfaces web y soluciones digitales centradas en usabilidad, claridad y coherencia visual.','Creación de wireframes y prototipos en Figma, desde fases iniciales hasta propuestas de alta fidelidad.','Definición de flujos de usuario y arquitectura de información.','Diseño y adaptación de interfaces responsive para diferentes dispositivos y resoluciones.','Creación y reutilización de componentes para mantener consistencia entre pantallas y productos.','Revisión de usabilidad, jerarquía visual y comportamiento de las interfaces.','Maquetación e implementación mediante HTML, CSS y Sass/SCSS cuando el proyecto lo requería.','Colaboración con perfiles técnicos durante el proceso de implementación, facilitando el paso de diseño a desarrollo.'],
+   t:'Figma · UX/UI Design · Wireframing · Prototyping · User Flows · Information Architecture · Responsive Design · HTML5 · CSS3 · Sass/SCSS'}]},
+ {y:'2021–2023',r:'Frontend Developer',c:'NTT DATA',p:'Desarrollo Frontend y maquetación de productos digitales dentro de proyectos corporativos: interfaces, componentes reutilizables, implementación de diseños UX/UI y evolución de aplicaciones.',
+  b:[{h:'Fuerzabar · Heineken',w:'Mar 2021 – May 2022',l:['Desarrollo de nuevas funcionalidades y mejoras sobre productos existentes.','Maquetación y desarrollo de lógica para componentes.','Implementación de interfaces responsive.','Trabajo con componentes reutilizables dentro del ecosistema de producto.','Contacto continuo con el equipo UX/UI y con cliente, trasladando diseños y necesidades funcionales a soluciones implementables.'],t:'Angular 11 · TypeScript · NgRx · RxJS · Angular Material · HTML5 · CSS3 · Sass/SCSS · Node.js · Git'},
+     {h:'Red Eléctrica',w:'Oct 2020 – Mar 2021',l:['Desarrollo y evolución de interfaces y funcionalidades.','Maquetación y desarrollo de lógica para componentes.','Mantenimiento y evolución de una librería de componentes en Storybook, favoreciendo la reutilización y consistencia visual entre productos.'],t:'Storybook · Angular 9 · TypeScript · PrimeNG · Angular Material · HTML5 · CSS3 · Sass/SCSS'}]}
+];
+const edu=[
+ {y:'2023',r:'UX/UI Designer',c:'Upgrade Hub',p:'Bootcamp intensivo de diseño UX/UI y de producto.',b:[{w:'Feb – May 2023'}]},
+ {y:'2017–2020',r:'CFGS Desarrollo de Aplicaciones Web',c:'IES Camas',p:'Ciclo Formativo de Grado Superior. Nota media de 9,0 sobre 10.',b:[{w:'Sep 2017 – May 2020'}]}
+];
+const tg=t=>`<span class="lb">Herramientas</span><ul class="tech">${t.split(/\s*·\s*/).map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
+const blk=(x,solo)=>`<section class="blk${solo?' solo':''}">${x.h||x.w?`<span class="lb">${x.h?'Proyecto':'Fechas'}</span><div class="bh">${x.h?`<h4>${e(x.h)}</h4>`:''}${x.w?`<time>${e(x.w)}</time>`:''}</div>`:''}${x.l?`<span class="lb">Tareas</span><ul class="li">${x.l.map(i=>`<li>${e(i)}</li>`).join('')}</ul>`:''}${x.t?tg(x.t):''}</section>`;
+const job=j=>`<article class="job"><div class="hd"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div></div><div class="bd"><span class="lb">Resumen</span><p>${e(j.p)}</p>${j.b.map(x=>blk(x,!x.h)).join('')}</div></article>`;
+document.getElementById('exp').innerHTML=jobs.map(job).join('');
+document.getElementById('edu').innerHTML=edu.map(job).join('');
+const R=document.documentElement;let V=+(new URLSearchParams(location.search).get('v'))||1;
+vp.innerHTML=names.map((n,i)=>`<button type="button" data-v="${i+1}" aria-label="${n}">${i+1}</button>`).join('');
+const set=v=>{V=v;R.dataset.v=v;vp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));cur.textContent=v+'. '+names[v-1];history.replaceState(null,'','?v='+v)};
+vp.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)set(+b.dataset.v)});
+set(V);
+})();
+</script>
+</body>
+</html>

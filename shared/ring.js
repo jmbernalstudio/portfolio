@@ -1,7 +1,7 @@
 // Hover "hilo rojo": a red line runs around a button's edge, or along a link's underline.
 // Pills and circles get the line on their edge (outside it when the button is already red); text links get it under the text.
 (function () {
-  var SEL = 'header nav a,.hcta,.acts6 a,.pj .go,.ct .links a,.ct .foot a,.ctl button,.open,.cv-wa,.cv-bk,.cv-x,.totop';
+  var SEL = 'header nav a,.hcta,.acts6 a,.pj .go,.ct .links a,.ct .foot a,.ctl button,#open,.cv-wa,.cv-bk,.cv-x,.totop';
   var NS = 'http://www.w3.org/2000/svg';
   var css = document.createElement('style');
   css.textContent =
