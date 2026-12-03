@@ -7,7 +7,7 @@ window.JM = {
   behance: 'https://www.behance.net/jmbernalgomez',
   since: '2018',
   tools: ['Figma', 'Illustrator', 'Photoshop'],
-  order: ['juntos', 'bego', 'aznalcollar', 'isotipo'],
+  order: ['juntos', 'bego', 'aznalcollar', 'mrhair'],
   P: {
     juntos: {
       tags: ["Netflix", "UX UI", "UI design", "UX design", "Case study", "Product design", "Mobile app", "Smart TV", "Streaming", "Concept"],
@@ -39,15 +39,15 @@ window.JM = {
       photos: ['azn-photo-1','azn-photo-2','azn-photo-3','azn-photo-4'],
       imgs: ['aznalcollar-01:1440x1001','aznalcollar-02:1440x1001','aznalcollar-03:1440x1001','aznalcollar-04:1440x1001','aznalcollar-05:1440x380','aznalcollar-06:1440x379']
     },
-    isotipo: {
-      tags: ["Identidad visual", "Branding", "Adobe Illustrator", "Logo design", "Visual identity", "Brand design", "Logo", "Identity"],
-      name: 'Isotipo', sub: 'Identidad visual propia', tag: 'La J y la M de mi nombre en un solo emblema.',
-      year: '2024', field: 'Identidad visual', tool: 'Illustrator', cover: 'isotipo-01', thumb: 'isotipo-04',
-      pal: { bg: '#0047FF', ink: '#FFFFFF', soft: '#D5E0FF', acc: '#FF62D3' },
-      short: 'La J y la M de mi nombre en un solo emblema, construido sobre una retícula de cuadrados y círculos.',
-      d: 'El isotipo y la identidad visual de mi proyecto personal. Su creación implicó una introspección sobre mis valores y la esencia de mi trabajo. El objetivo era un emblema que representara mi habilidad técnica y creativa, y mi compromiso con la innovación y la funcionalidad en cada proyecto.',
-      colors: ['#0047FF','#F8FAFF','#FF62D3','#001854','#7D7D7D'],
-      imgs: ['isotipo-01:1440x1000','isotipo-02:1440x1000','isotipo-03:1440x610','isotipo-04:1440x1000','isotipo-05:1440x1002','isotipo-06:1440x1000']
+    mrhair: {
+      tags: ["Identidad visual", "Branding", "Rebranding", "Logo design", "Barbería", "Papelería"],
+      name: 'MR HAIR', sub: 'Rediseño de identidad para una barbería', tag: 'Una identidad sobria, elegante y con carácter.',
+      year: '', field: 'Identidad visual', tool: '', cover: 'mrhair-07', thumb: 'mrhair-02',
+      pal: { bg: '#23222C', ink: '#E5E1E6', soft: '#A9A5AE', acc: '#225B45' },
+      short: 'Rediseño de la identidad de una barbería. La M del logotipo es la silueta de unas tijeras y la A, una navaja clásica de barbero.',
+      d: 'MR HAIR es una barbería que acababa de abrir y ya tenía una esencia clara: moderna, elegante y con carácter. Su imagen inicial no lo reflejaba. El rediseño construye una identidad que comunica profesionalidad, sobriedad y estilo, con un logotipo con presencia y coherente con el local y la experiencia que ofrece. La M del logotipo es la silueta de unas tijeras y la A, una navaja clásica de barbero. Incluye paleta de color, tarjeta de visita, tarjeta de fidelidad, rótulo, camiseta y piezas para redes sociales.',
+      colors: ['#23222C','#E5E1E6','#225B45'],
+      imgs: ['mrhair-01:1600x900','mrhair-02:1600x900','mrhair-03:1600x900','mrhair-04:1600x900','mrhair-05:1600x900','mrhair-06:1600x900','mrhair-07:1600x900','mrhair-08:1600x900','mrhair-09:1600x900','mrhair-10:1600x900']
     }
   },
   // the jm isotipo, viewBox 0 0 11 6
@@ -75,7 +75,7 @@ window.JM.bio = [
 window.JM.services = [
   { t: 'Diseño UX/UI de apps y webs', d: 'Flujos, pantallas y prototipos en Figma, para móvil, web y pantallas grandes como la tele.', ex: 'Juntos, Bego' },
   { t: 'Investigación y testing con usuarios', d: 'Análisis del problema y de la competencia, entrevistas y pruebas de usabilidad.', ex: 'Bego' },
-  { t: 'Identidad visual y logotipos', d: 'Isotipos construidos sobre retícula, paleta de color y aplicaciones.', ex: 'Isotipo' },
+  { t: 'Identidad visual y logotipos', d: 'Logotipo, paleta de color, papelería y aplicaciones de marca.', ex: 'MR HAIR' },
   { t: 'Diseño textil y fotografía', d: 'Diseño de equipaciones, sesión de fotos y edición en Photoshop.', ex: 'C.D. Aznalcóllar' },
   { t: 'Redes sociales', d: 'Piezas gráficas para publicar con la misma identidad de la marca.', ex: '' }
 ];

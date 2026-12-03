@@ -35,7 +35,7 @@
     J.order.forEach(function (k, i) {
       var p = J.P[k];
       out.push({ id: k, label: p.name, project: k, html:
-        '<p class="k">' + e(p.field) + ', ' + p.year + '</p><h2>' + e(p.name) + '</h2><p class="lead">' + e(p.sub) + '. ' + e(p.short) + '</p><img class="img" src="img/' + p.cover + '.webp" alt="' + e(p.name) + '"><button type="button" class="go" data-open="' + k + '">Ver el proyecto</button>' });
+        '<p class="k">' + e([p.field, p.year].filter(Boolean).join(', ')) + '</p><h2>' + e(p.name) + '</h2><p class="lead">' + e(p.sub) + '. ' + e(p.short) + '</p><img class="img" src="img/' + p.cover + '.webp" alt="' + e(p.name) + '"><button type="button" class="go" data-open="' + k + '">Ver el proyecto</button>' });
     });
     out.push({ id: 'habilidades', label: 'Habilidades', html:
       '<h2>Habilidades</h2><ul class="chips">' + C.skills.concat(C.code).map(function (s) { return '<li>' + e(s) + '</li>'; }).join('') + '</ul><ol class="rows">' + C.study.map(function (s) { return '<li><span>' + e(s.y) + '</span><b>' + e(s.t) + '</b><em>' + e(s.c) + '</em></li>'; }).join('') + '</ol>' });
