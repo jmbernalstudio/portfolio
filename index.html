@@ -75,6 +75,7 @@ header nav a{text-decoration:none;white-space:nowrap}
 header .hcta{transition:opacity .3s,max-width .5s cubic-bezier(.25,1,.5,1),padding .5s cubic-bezier(.25,1,.5,1),margin .5s cubic-bezier(.25,1,.5,1);max-width:240px;overflow:hidden;white-space:nowrap}
 html.inct header .hcta{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:calc(-1 * var(--s4));pointer-events:none}
 html.back header .hcta{opacity:0}
+header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0}html.inct header nav{justify-content:flex-end}}
 @media(max-width:760px){html.inct header .hcta{margin-left:0}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
 .bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 4px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
