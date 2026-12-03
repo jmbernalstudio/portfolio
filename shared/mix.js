@@ -14,7 +14,7 @@
     clients: ['Red Eléctrica', 'Heineken', 'Seguridad Social', 'Orange'],
     study: [
       { t: 'Bootcamp UX/UI Designer', c: 'Upgrade Hub', y: '2023' },
-      { t: 'CFGS Desarrollo de Aplicaciones Web', c: 'IES Camas', y: '2017–2020' }
+      { t: 'CFGS Desarrollo de Aplicaciones Web', c: 'IES Camas (Sevilla)', y: '2017–2020' }
     ],
     skills: ['Investigación de usuarios', 'Entrevistas de usuario', 'Benchmark y competencia', 'Flujos de usuario', 'Arquitectura de información', 'Wireframes', 'Prototipado', 'Usabilidad', 'Visión de producto', 'Diseño de interfaces', 'Identidad visual'],
     code: ['Figma', 'HTML', 'CSS / SCSS', 'Responsive', 'Illustrator', 'Photoshop'],
