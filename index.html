@@ -510,15 +510,16 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  B.href=H.href;B.setAttribute('aria-hidden','true');B.tabIndex=-1;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.65,0,.35,1)';let on=false,t=0,fly=null;
  const loop=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(loop,B.classList.contains('rg-on')?1000:1800)};
- const stop=()=>{clearTimeout(t);window.JMRING&&JMRING.off(B)};
+ // Stop the loop and drop the thread at once, so it never draws or undraws while the pill is flying.
+ const stop=()=>{clearTimeout(t);if(!window.JMRING)return;const g=B.querySelector('.rgl');if(g)g.style.transition='none';JMRING.off(B);if(g){void g.getBoundingClientRect();g.style.transition=''}};
  const d=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px)`;
  // The bar resizes to its content: apply the new state with no transitions, measure, then animate the width from the old size.
  const hd=document.querySelector('header');let ht=0;
  const morph=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
   const w1=hd.getBoundingClientRect().width,a=H.getBoundingClientRect();hd.style.width=w0+'px';void hd.offsetWidth;
   hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return a};
- const down=()=>{fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
-  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on)loop()}};
+ const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
+  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on)t=setTimeout(loop,150)}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
   if(still){R.classList.remove('inct');return}
   R.classList.add('back');const a=morph(()=>R.classList.remove('inct'));
