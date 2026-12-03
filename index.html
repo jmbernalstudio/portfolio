@@ -173,7 +173,7 @@ header nav a{text-decoration:none;white-space:nowrap}
 .ct .links{display:flex;gap:var(--s6);flex-wrap:wrap;position:relative;z-index:7}
 .ct .links a{font-family:var(--f-display);font-weight:var(--w-display);font-stretch:var(--d-stretch);font-size:var(--t3);letter-spacing:calc(var(--d-track) * .6);text-transform:var(--d-case);text-decoration:none;border-bottom:3px solid var(--acc);line-height:var(--l3);padding-bottom:var(--s1)}
 
-.ct .foot{position:absolute;left:var(--side);right:var(--side);bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;opacity:.6}
+
 .vback{display:none}
 /* case viewer, same scale */
 html .cv{font:var(--w-text) var(--t4)/var(--l4) var(--f-text)}
@@ -196,14 +196,14 @@ html .cv-meta dd{font-weight:var(--w-strong)}
 #logo{display:inline-flex;align-items:center;min-height:40px}
 /* tap targets */
 header nav a{display:inline-flex;align-items:center;min-height:40px}
-.ct .foot a{display:inline-flex;align-items:center;min-height:40px}
+
 .pj .go{min-height:48px;padding-bottom:0}
 @media(prefers-reduced-motion:reduce){.s6,.row6{animation:none;transform:none;opacity:1}.slot>span,.face6,.face6 img{transition:none}.pj h2 .c{transform:none;opacity:1}.say h2 .w{opacity:1}.map .nd{opacity:1}}
 
 /* easter egg: wireframe */
 .wf body,.wf section,.wf .dark,.wf .cream,.wf .cl{background:#fff!important;color:#121212!important}
 .wf *{box-shadow:none!important;text-shadow:none!important}
-.wf :is(section>h2,section>p,section>.m,.s6,.facts6,.acts6 a,.pj .top>*,.pj h2,.pj .go,.say h2,.say p,.map h2,.map .ring,.map .nd,.ab .lead,.ab .more p,.ab h3,.job button,.ct .links a,.ct .foot){outline:1px dashed rgb(18 18 18 / .35);outline-offset:4px}
+.wf :is(section>h2,section>p,section>.m,.s6,.facts6,.acts6 a,.pj .top>*,.pj h2,.pj .go,.say h2,.say p,.map h2,.map .ring,.map .nd,.ab .lead,.ab .more p,.ab h3,.job button,.ct .links a){outline:1px dashed rgb(18 18 18 / .35);outline-offset:4px}
 .wf img{object-position:-99999px 0;background:linear-gradient(to top right,transparent calc(50% - 1px),#121212 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#121212 50%,transparent calc(50% + 1px)) #fff;outline:1.5px solid #121212!important}
 .wf .face6{background:#fff!important}
 .wf .s6 .slot,.wf .lead .k,.wf h2 em,.wf .say h2 .a,.wf .cl i{color:#121212!important}
@@ -260,7 +260,7 @@ body>section:not(.hero){z-index:1}
 
 .ic{display:inline-block;width:var(--ic1);height:var(--ic1);flex:none;vertical-align:middle}
 .ct .links a{display:inline-flex;align-items:center;gap:.25em}.ct .links .ic{width:var(--ic2);height:var(--ic2)}
-.ct .foot a{display:inline-flex;align-items:center;gap:var(--s1)}
+
 </style>
 </head>
 <body>
@@ -285,7 +285,7 @@ body>section:not(.hero){z-index:1}
 
 <section class="ct dark" id="contacto"><p class="m">Contacto</p><h2>¿Hablamos?</h2><p>Diseño con la cabeza de quien luego tiene que construirlo.</p>
 <div class="links"><a id="li" href="#">LinkedIn<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 12.5 12 4M5 3.5h7.5V11"/></svg></a><a id="be" href="#">Behance<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 12.5 12 4M5 3.5h7.5V11"/></svg></a></div>
-<div class="foot m"><span>José María Bernal</span><a href="#hero">Volver arriba<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg></a></div></section>
+</section>
 
 <script src="shared/data.js?v=20261203f"></script>
 <script src="shared/mix.js?v=20261203f"></script>
@@ -406,7 +406,7 @@ function build(){
   Q.push([lx,y1],[mx,y1],[mx,gr.y-4*vh],[tl,gr.y-4*vh])}
  document.querySelectorAll('#jobs>li').forEach(li=>{const b=abs(li);D.push([tl,b.y])});
  // 5. contact: the thread becomes the stem of the j
- const ct=abs(document.getElementById('contacto')),ln=abs(document.querySelector('.ct .links')),ft=abs(document.querySelector('.ct .foot')),hh=txt(document.querySelector('.ct h2'));
+ const ct=abs(document.getElementById('contacto')),ln=abs(document.querySelector('.ct .links')),ft={y:ct.y+ct.h-64},hh=txt(document.querySelector('.ct h2'));
  let u,jx,base,hy;
  if(mob){u=Math.min((W-W*.18)/1.52,(ft.y-ln.y-ln.h-120)/1.2);jx=W/2-.32*u;base=ln.y+ln.h+50+.7*u;hy=ln.y+ln.h+24}
  else{u=Math.min(ct.h*.34,W*.22);jx=Math.max(hh.x+hh.w+W*.04+.44*u,W*.79-.32*u);base=ct.y+ct.h*.52+.35*u;hy=ct.y+ct.h*.09}
