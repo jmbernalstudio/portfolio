@@ -42,7 +42,7 @@ window.JM = {
     mrhair: {
       tags: ["Identidad visual", "Branding", "Rebranding", "Logo design", "Barbería", "Papelería"],
       name: 'MR HAIR', sub: 'Rediseño de identidad para una barbería', tag: 'Una identidad sobria, elegante y con carácter.',
-      year: '', field: 'Identidad visual', tool: '', cover: 'mrhair-07', thumb: 'mrhair-02',
+      year: '2025', field: 'Identidad visual', tool: 'Illustrator, Figma y Photoshop', cover: 'mrhair-07', thumb: 'mrhair-02',
       pal: { bg: '#23222C', ink: '#E5E1E6', soft: '#A9A5AE', acc: '#225B45' },
       short: 'Rediseño de la identidad de una barbería. La M del logotipo es la silueta de unas tijeras y la A, una navaja clásica de barbero.',
       d: 'MR HAIR es una barbería que acababa de abrir y ya tenía una esencia clara: moderna, elegante y con carácter. Su imagen inicial no lo reflejaba. El rediseño construye una identidad que comunica profesionalidad, sobriedad y estilo, con un logotipo con presencia y coherente con el local y la experiencia que ofrece. La M del logotipo es la silueta de unas tijeras y la A, una navaja clásica de barbero. Incluye paleta de color, tarjeta de visita, tarjeta de fidelidad, rótulo, camiseta y piezas para redes sociales.',
