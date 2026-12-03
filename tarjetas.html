@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-v="1">
+<html lang="es" data-v="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -42,34 +42,23 @@ time{white-space:nowrap;opacity:.6}
 .tech li{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font:800 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase}
 .cd>.tech:first-child{margin-top:0}
 
-/* 1 Borde fino */
-[data-v="1"] .cd{padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .2)}
-/* 2 Borde marcado */
-[data-v="2"] .cd{padding:24px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--ink)}
-/* 3 Cabecera separada dentro */
-[data-v="3"] .cd{padding:0 24px 24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .2)}
-[data-v="3"] .bh{margin:0 -24px 20px;padding:16px 24px;border-bottom:1px solid rgb(18 18 18 / .2)}
-[data-v="3"] .cd>.li:first-child,[data-v="3"] .cd>.tech:first-child{margin-top:24px}
-/* 4 Borde discontinuo */
-[data-v="4"] .cd{padding:24px;border-radius:16px;border:1.5px dashed rgb(18 18 18 / .35)}
-/* 5 Borde rojo */
-[data-v="5"] .cd{padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--acc)}
-/* 6 Muy redondeada */
-[data-v="6"] .cd{padding:32px;border-radius:32px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .2)}
-@media(max-width:760px){[data-v="6"] .cd{padding:24px;border-radius:24px}}
-/* 7 Título sobre el borde */
-[data-v="7"] .cd{padding:28px 24px 24px;border-radius:16px;border:1px solid rgb(18 18 18 / .25);margin-top:36px}
-[data-v="7"] .cd+.cd{margin-top:36px}
-[data-v="7"] .bh{position:absolute;left:16px;right:16px;top:-13px;margin:0;gap:4px 16px}
-[data-v="7"] .bh h4,[data-v="7"] .bh time{background:var(--bg);padding:0 8px}
-@media(max-width:760px){[data-v="7"] .bh time{display:none}}
-/* 8 Solo la lista en tarjeta, pastillas fuera */
-[data-v="8"] .cd .li{padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .2)}
-[data-v="8"] .cd .li li:first-child{padding-top:0}
-/* 9 Borde con sombra suave */
-[data-v="9"] .cd{padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .12),0 12px 32px -20px rgb(0 0 0 / .35)}
-/* 10 Fondo sutil sin borde */
-[data-v="10"] .cd{padding:24px;border-radius:16px;background:rgb(18 18 18 / .045)}
+/* Base: tarjeta 3 */
+.cd{padding:0 24px 24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(18 18 18 / .2)}
+.bh{margin:0 -24px 20px;padding:16px 24px;border-bottom:1px solid rgb(18 18 18 / .2)}
+.cd>.li:first-child,.cd>.tech:first-child{margin-top:24px}
+/* 2+ Dos grises: secundario 60 %, el resto negro */
+[data-v]:not([data-v="1"]) .hd>span,[data-v]:not([data-v="1"]) .hd em,[data-v]:not([data-v="1"]) time{opacity:.6}
+[data-v]:not([data-v="1"]) .bd>p{opacity:1}
+/* 3 Etiquetas sin mayúsculas */
+[data-v="3"] .tech li{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
+/* 4 Etiquetas a 16, como el texto */
+[data-v="4"] .tech li,[data-v="6"] .tech li{text-transform:none;letter-spacing:0;font:400 16px/24px var(--f);min-height:40px}
+/* 5 Etiquetas como texto gris, sin pastilla */
+[data-v="5"] .tech{gap:0}
+[data-v="5"] .tech li{all:unset;opacity:.6}
+[data-v="5"] .tech li:not(:last-child)::after{content:",\00a0"}
+/* 6 Como la 4, empresa en negro (solo negrita marca el puesto) */
+[data-v="6"] .hd em{opacity:1}
 
 .vp{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgb(18 18 18 / .12),0 8px 24px -12px rgb(0 0 0 / .4)}
 .vp button{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:800 12px/16px var(--f)}
@@ -87,7 +76,7 @@ time{white-space:nowrap;opacity:.6}
 </main>
 <script>
 (()=>{
-const names=['Borde fino','Borde marcado','Cabecera separada dentro','Borde discontinuo','Borde rojo','Muy redondeada','Título sobre el borde','Solo la lista en tarjeta','Borde con sombra suave','Fondo sutil sin borde'];
+const names=['Como está ahora (3)','Dos grises','Dos grises y etiquetas sin mayúsculas','Dos tamaños: etiquetas a 16','Dos tamaños: etiquetas como texto','Dos tamaños y empresa en negro'];
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const jobs=[
  {y:'2021–2023',r:'Frontend Developer',c:'NTT Data',p:['Desarrollo Frontend y maquetación de productos digitales dentro de proyectos corporativos: interfaces, componentes reutilizables, implementación de diseños UX/UI y evolución de aplicaciones.'],
@@ -100,7 +89,7 @@ const edu=[{y:'2023',r:'UX/UI Designer',c:'Upgrade Hub',p:['Formación intensiva
 const cd=x=>`<div class="cd">${x.h?`<div class="bh"><h4>${e(x.h)}</h4><time>${e(x.w)}</time></div>`:''}${x.l?`<ul class="li">${x.l.map(i=>`<li>${e(i)}</li>`).join('')}</ul>`:''}${x.t?`<ul class="tech">${x.t.split(/\s*·\s*/).map(i=>`<li>${e(i)}</li>`).join('')}</ul>`:''}</div>`;
 const job=j=>`<div class="job"><div class="hd"><span>${e(j.y)}</span><div><b>${e(j.r)}</b><em>${e(j.c)}</em></div></div><div class="bd">${j.p.map(p=>`<p>${e(p)}</p>`).join('')}${j.b.map(cd).join('')}</div></div>`;
 document.getElementById('exp').innerHTML=jobs.map(job).join('');document.getElementById('edu').innerHTML=edu.map(job).join('');
-const R=document.documentElement;let V=+(new URLSearchParams(location.search).get('v'))||1;
+const R=document.documentElement;let V=+(new URLSearchParams(location.search).get('v'))||2;
 vp.innerHTML=names.map((n,i)=>`<button type="button" data-v="${i+1}" aria-label="${n}">${i+1}</button>`).join('');
 const set=v=>{V=v;R.dataset.v=v;vp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));cur.textContent=v+'. '+names[v-1];history.replaceState(null,'','?v='+v)};
 vp.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)set(+b.dataset.v)});
