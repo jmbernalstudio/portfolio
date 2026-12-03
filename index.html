@@ -71,7 +71,16 @@ header nav{display:flex;align-items:center;gap:var(--s3)}
 header .sep{width:1px;height:16px;background:currentColor;opacity:.35}
 header nav a{text-decoration:none;white-space:nowrap}
 
-.hcta{position:relative}.hcta .bdg{position:absolute;z-index:2;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F1ECE3;color:#121212;font:var(--w-strong) 12px/16px var(--f-text);letter-spacing:0;pointer-events:none;animation:bdg .4s cubic-bezier(.25,1.6,.5,1) both}@keyframes bdg{from{opacity:0;transform:scale(.4)}}@media(prefers-reduced-motion:reduce){.hcta .bdg{animation:none}}
+.hcta{position:relative}
+header .hcta{transition:opacity .3s,max-width .5s cubic-bezier(.25,1,.5,1),padding .5s cubic-bezier(.25,1,.5,1),margin .5s cubic-bezier(.25,1,.5,1);max-width:240px;overflow:hidden;white-space:nowrap}
+html.inct header .hcta{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:calc(-1 * var(--s4));pointer-events:none}
+html.back header .hcta{opacity:0}
+@media(max-width:760px){html.inct header .hcta{margin-left:0}}
+html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
+.bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 4px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
+html.inct .bcta{opacity:1;pointer-events:auto}html.back .bcta{opacity:1}
+.bcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.bcta .bdg{position:absolute;z-index:2;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F1ECE3;color:#121212;font:var(--w-strong) 12px/16px var(--f-text);letter-spacing:0;pointer-events:none}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
 
 /* hero */
@@ -492,14 +501,24 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  console.log('%cEsta web está hecha con HTML, CSS y JavaScript, sin plantillas ni frameworks, y todo el espaciado va en múltiplos de 8.\n¿Buscas a alguien que diseñe la interfaz y también sepa construirla? Escríbeme: '+C.linkedin,'font:400 14px/1.6 Manrope,sans-serif');}
 }
 </script>
+<a class="bcta" id="bcta" target="_blank" rel="noopener">Hablemos<span class="bdg" aria-hidden="true">1</span></a>
 <script>
-// Contact nudge: while #contacto is on screen, the Hablemos pill shows a "1" badge and the red thread loops around it.
-(()=>{const B=document.querySelector('.hcta'),C=document.getElementById('contacto');if(!B||!C||!window.IntersectionObserver)return;
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=0,on=false;
- const tick=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(tick,B.classList.contains('rg-on')?1000:1800)};
- new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;clearTimeout(t);
-  if(on){if(!B.querySelector('.bdg'))B.insertAdjacentHTML('beforeend','<span class="bdg" aria-hidden="true">1</span>');if(still){window.JMRING&&JMRING.on(B)}else tick()}
-  else{B.querySelector('.bdg')?.remove();window.JMRING&&JMRING.off(B)}}),{threshold:.4}).observe(C);
+// Contact: the nav Hablemos pill flies down to the bottom right (where the JM chip sits) and back up on leaving.
+// While it is down, it carries a "1" badge and the red thread loops around it.
+(()=>{const R=document.documentElement,H=document.querySelector('header .hcta'),B=document.getElementById('bcta'),C=document.getElementById('contacto');if(!H||!B||!C||!window.IntersectionObserver)return;
+ B.href=H.href;B.setAttribute('aria-hidden','true');B.tabIndex=-1;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.65,0,.35,1)';let on=false,t=0,fly=null;
+ const loop=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(loop,B.classList.contains('rg-on')?1000:1800)};
+ const stop=()=>{clearTimeout(t);window.JMRING&&JMRING.off(B)};
+ const d=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px)`;
+ const down=()=>{fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();R.classList.add('inct');B.removeAttribute('aria-hidden');B.tabIndex=0;
+  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on)loop()}};
+ const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
+  if(still){R.classList.remove('inct');return}
+  R.classList.add('back');H.style.transition='none';R.classList.remove('inct');const a=H.getBoundingClientRect();void H.offsetWidth;H.style.transition='';
+  const b=B.getBoundingClientRect();fly=B.animate([{transform:'none'},{transform:d(a,b)}],{duration:600,easing:E});
+  fly.onfinish=()=>{fly=null;if(!on){B.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=''}}};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
 })();
 </script>
 <script>
