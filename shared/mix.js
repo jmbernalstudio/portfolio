@@ -7,9 +7,9 @@
     profile: 'Trabajo entre el diseño y el código. Investigo qué necesita la gente, lo convierto en flujos y prototipos en Figma y después lo maqueto en HTML y CSS para que funcione igual en cualquier pantalla.',
     jobs: [
       { r: 'Diseñador web UX/UI y maquetador', c: 'Inycom · Nunsys', y: '2024–2026', d: 'Interfaces web corporativas: wireframes, prototipos en Figma, flujos de usuario y arquitectura de información. Maquetación responsive en HTML y CSS/SCSS.' },
-      { r: 'Frontend developer y maquetador', c: 'NTT DATA', y: '2021–2023', d: 'Maquetación pixel perfect y componentes responsive para Red Eléctrica, Heineken, Seguridad Social y Orange.' },
-      { r: 'Formador de FP Dual', c: 'NTT DATA', y: '2021', d: 'Formación en CSS/Sass y buenas prácticas de maquetación en el bootcamp interno de DFront.' },
-      { r: 'Frontend developer en prácticas', c: 'NTT DATA (antes everis)', y: '2020', d: 'Maquetación, lógica de componentes y corrección de incidencias visuales.' }
+      { r: 'Frontend developer y maquetador', c: 'NTT Data', y: '2021–2023', d: 'Maquetación pixel perfect y componentes responsive para Red Eléctrica, Heineken, Seguridad Social y Orange.' },
+      { r: 'Formador de FP Dual', c: 'NTT Data', y: '2021', d: 'Formación en CSS/Sass y buenas prácticas de maquetación en el bootcamp interno de DFront.' },
+      { r: 'Frontend developer en prácticas', c: 'NTT Data (antes everis)', y: '2020', d: 'Maquetación, lógica de componentes y corrección de incidencias visuales.' }
     ],
     clients: ['Red Eléctrica', 'Heineken', 'Seguridad Social', 'Orange'],
     study: [
