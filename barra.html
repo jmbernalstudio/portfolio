@@ -565,7 +565,7 @@ header.pin{left:0!important;right:auto!important;margin:0!important;justify-cont
   if(still){R.classList.remove('inct');return}
   R.classList.add('back');const m=morph(()=>R.classList.remove('inct'),'up'),a=m.a;
   const b=B.getBoundingClientRect();fly=B.animate([{transform:'none'},{transform:d(a,b)}],{duration:Math.max(600,m.dur),easing:E});
-  fly.onfinish=()=>{fly=null;if(!on){B.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=''}}};
+  fly.onfinish=()=>{fly=null;if(!on){B.style.transition=H.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=H.style.transition=''}}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
  // picker
  const vp=document.getElementById('vp'),vn=document.getElementById('vn');

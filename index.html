@@ -523,7 +523,7 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
   if(still){R.classList.remove('inct');return}
   R.classList.add('back');const a=morph(()=>R.classList.remove('inct'));
   const b=B.getBoundingClientRect();fly=B.animate([{transform:'none'},{transform:d(a,b)}],{duration:600,easing:E});
-  fly.onfinish=()=>{fly=null;if(!on){B.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=''}}};
+  fly.onfinish=()=>{fly=null;if(!on){B.style.transition=H.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=H.style.transition=''}}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
 })();
 </script>
