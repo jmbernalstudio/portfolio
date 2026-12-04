@@ -4,7 +4,7 @@
   var home = !/proyectos\.html$/.test(location.pathname);
   var css = document.createElement('style');
   css.textContent =
-    '.totop{position:fixed;right:16px;bottom:calc(var(--tb,16px) + env(safe-area-inset-bottom,0px));z-index:120;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--acc,#FF2D20);color:#121212;cursor:pointer;box-shadow:0 16px 40px -16px rgb(0 0 0 / .6);' +
+    '.totop{position:fixed;right:var(--side,16px);bottom:calc(var(--tb,16px) + env(safe-area-inset-bottom,0px) + var(--vvb,0px));z-index:120;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--acc,#FF2D20);color:#121212;cursor:pointer;box-shadow:0 16px 40px -16px rgb(0 0 0 / .6);' +
     'opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.25,1,.5,1),bottom .4s cubic-bezier(.25,1,.5,1),background-color .2s}' +
     '.totop.show{opacity:1;transform:none;pointer-events:auto}' +
     '.totop svg{width:16px;height:16px}' +
@@ -38,4 +38,18 @@
     if (inCase()) V.scrollTo(o); else scrollTo(o);
   });
   update();
+
+  // iOS Safari: when the toolbars slide in, the visible area shrinks but fixed elements stay
+  // pinned to the larger layout viewport, so they end up glued to (or under) the bars.
+  // Track the visible area and push the floating UI back inside it.
+  var vv = window.visualViewport, R = document.documentElement.style, raf = 0;
+  function fitVV() {
+    raf = 0;
+    if (!vv || vv.scale > 1.01) { R.setProperty('--vvt', '0px'); R.setProperty('--vvb', '0px'); return; }
+    var t = Math.max(0, Math.round(vv.offsetTop)), bt = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+    R.setProperty('--vvt', t + 'px'); R.setProperty('--vvb', bt + 'px');
+  }
+  function q() { if (!raf) raf = requestAnimationFrame(fitVV); }
+  if (vv) { vv.addEventListener('resize', q); vv.addEventListener('scroll', q); addEventListener('scroll', q, { passive: true }); }
+  fitVV();
 })();
