@@ -52,4 +52,28 @@
   function q() { if (!raf) raf = requestAnimationFrame(fitVV); }
   if (vv) { vv.addEventListener('resize', q); vv.addEventListener('scroll', q); addEventListener('scroll', q, { passive: true }); }
   fitVV();
+
+  // ?dbg: on-screen readout to diagnose iOS viewport issues on a real phone.
+  if (/[?&]dbg/.test(location.search)) {
+    var P = document.createElement('pre');
+    P.style.cssText = 'position:fixed;left:8px;top:50%;z-index:9999;margin:0;padding:8px;max-width:calc(100% - 16px);background:rgba(0,0,0,.85);color:#0f0;font:11px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
+    document.body.appendChild(P);
+    var show = function () {
+      var d = document.documentElement, W = d.clientWidth, o = [];
+      document.querySelectorAll('body *').forEach(function (e) {
+        if (e === P) return; var r = e.getBoundingClientRect();
+        if (!(r.width && (r.right > W + .5 || r.left < -.5))) return;
+        var a = e.parentElement, c = 0; while (a && a !== document.body) { if (getComputedStyle(a).overflowX !== 'visible') { c = 1; break; } a = a.parentElement; }
+        if (!c) o.push([Math.round(r.right), e.tagName + '.' + (e.getAttribute('class') || '') + '#' + e.id]);
+      });
+      o.sort(function (a, b) { return b[0] - a[0]; });
+      var h = document.querySelector('header'), hr = h && h.getBoundingClientRect();
+      P.textContent = 'inner ' + innerWidth + 'x' + innerHeight + '  client ' + W + 'x' + d.clientHeight + '\nscrollW ' + d.scrollWidth + ' bodyW ' + document.body.scrollWidth +
+        '\nvv ' + (vv ? Math.round(vv.width) + 'x' + Math.round(vv.height) + ' off ' + Math.round(vv.offsetLeft) + ',' + Math.round(vv.offsetTop) + ' sc ' + vv.scale.toFixed(3) : '-') +
+        '\nvvt ' + R.getPropertyValue('--vvt') + ' vvb ' + R.getPropertyValue('--vvb') + '  scrollX ' + scrollX +
+        '\nheader ' + (hr ? Math.round(hr.left) + '..' + Math.round(hr.right) : '-') +
+        '\n' + o.slice(0, 6).map(function (x) { return x[0] + ' ' + x[1].slice(0, 40); }).join('\n');
+    };
+    setInterval(show, 300);
+  }
 })();
