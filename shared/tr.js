@@ -12,7 +12,7 @@
     '.trp{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;padding:0 var(--side,32px) 64px;background:var(--acc,#FF2D20);color:#121212;pointer-events:auto;will-change:transform}' +
     '.trp[hidden]{display:none}' +
     '.trn{margin:0;font-family:var(--f-display,"Manrope",system-ui,sans-serif);font-weight:800;font-size:var(--t2,112px);line-height:var(--l2,112px);letter-spacing:-.055em;max-width:100%}' +
-    '.trw{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}' +
+    '.trw{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;padding:0 .12em .12em 0;margin:0 -.12em -.12em 0}' +
     '.trw>span{display:inline-block;will-change:transform}';
   document.head.appendChild(css);
 
