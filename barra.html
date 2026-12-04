@@ -79,10 +79,10 @@ html.back header .hcta{opacity:0}
 header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0;width:max-content}html.inct header nav{flex:none}}
 @media(max-width:760px){html.inct header .hcta{margin-left:0}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
-.bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 8px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
+.bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 8px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);justify-content:center;white-space:nowrap;border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
 html.inct .bcta{opacity:1;pointer-events:auto}html.back .bcta{opacity:1}
 .bcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-@media(max-width:760px){.bcta{padding:0 var(--s2);letter-spacing:.04em}}
+@media(max-width:760px){.bcta{padding:0 var(--s3);letter-spacing:.04em}}
 .bcta .bdg{opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s cubic-bezier(.25,1.6,.5,1)}.bcta.land .bdg{opacity:1;transform:none}
 .bcta .bdg{position:absolute;z-index:2;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F1ECE3;color:#121212;font:var(--w-strong) 12px/16px var(--f-text);letter-spacing:0;pointer-events:none}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
@@ -524,7 +524,8 @@ header.pin{left:0!important;right:auto!important;margin:0!important;justify-cont
  const loop=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(loop,B.classList.contains('rg-on')?1000:1800)};
  // Stop the loop and drop the thread at once, so it never draws or undraws while the pill is flying.
  const stop=()=>{clearTimeout(t);B.classList.remove('land');if(!window.JMRING)return;const g=B.querySelector('.rgl');if(g)g.style.transition='none';JMRING.off(B);if(g){void g.getBoundingClientRect();g.style.transition=''}};
- const d=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px)`;
+ // Flight keyframes: the pill keeps its bar size at the bar end and grows to its own size on the way (anchored bottom right).
+ const K=(a,b)=>({translate:`${a.right-b.right}px ${a.bottom-b.bottom}px`,width:a.width+'px',height:a.height+'px',minHeight:a.height+'px'}),N=b=>({translate:'0px 0px',width:b.width+'px',height:b.height+'px',minHeight:b.height+'px'});
  const hd=document.querySelector('header'),nav=hd.querySelector('nav'),logo=document.getElementById('logo');let ht=0,ha=null,na=null,la=null;
  // Desktop: animate the width.
  const morphD=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
@@ -552,7 +553,7 @@ header.pin{left:0!important;right:auto!important;margin:0!important;justify-cont
   const gapN=T.N-T.L,S={W,T,B:{L:W.L,N:W.N,R:W.N+W.NW+pr},K:{L:W.L,N:W.L+gapN,R:W.L+gapN+W.NW+pr},J:{L:W.L,N:W.L+gapN,R:W.R}};
   let seq=v.seq.split('').map(k=>S[k]);if(dir==='up')seq=seq.reverse();
   hd.classList.add('pin');void hd.offsetWidth;const off=nav.getBoundingClientRect().left-hd.getBoundingClientRect().left;
-  const at=[0,...(v.at||[]),1],ease=dir==='up'?[...v.ease].reverse():v.ease;
+  let at=[0,...(v.at||[]),1];if(dir==='up')at=at.map(x=>1-x).reverse();const ease=dir==='up'?[...v.ease].reverse():v.ease;
   const hk=seq.map((s,i)=>({translate:`${s.L}px 0`,width:`${s.R-s.L}px`,offset:at[i],easing:ease[i]||'linear'}));
   const nk=seq.map((s,i)=>({translate:`${(s.N-s.L)-off}px 0`,offset:at[i],easing:ease[i]||'linear'}));
   H.style.transition='';
@@ -562,12 +563,12 @@ header.pin{left:0!important;right:auto!important;margin:0!important;justify-cont
   return {a,dur:v.dur}};
  const mob=()=>matchMedia('(max-width:760px)').matches;
  const morph=(fn,dir)=>mob()?morphM(fn,dir):morphD(fn);
- const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();let dur=700;if(still)R.classList.add('inct');else dur=Math.max(700,morph(()=>R.classList.add('inct'),'down').dur);B.removeAttribute('aria-hidden');B.tabIndex=0;
-  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on){B.classList.add('land');t=setTimeout(loop,150)}}};
+ const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();let dur=700;if(still)R.classList.add('inct');else dur=morph(()=>R.classList.add('inct'),'down').dur;B.removeAttribute('aria-hidden');B.tabIndex=0;
+  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([K(a,b),N(b)],{duration:dur,easing:E});fly.onfinish=()=>{fly=null;if(on){B.classList.add('land');t=setTimeout(loop,150)}}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
   if(still){R.classList.remove('inct');return}
   R.classList.add('back');const m=morph(()=>R.classList.remove('inct'),'up'),a=m.a;
-  const b=B.getBoundingClientRect();fly=B.animate([{transform:'none'},{transform:d(a,b)}],{duration:Math.max(600,m.dur),easing:E});
+  const b=B.getBoundingClientRect();fly=B.animate([N(b),K(a,b)],{duration:m.dur,easing:E});
   fly.onfinish=()=>{fly=null;if(!on){B.style.transition=H.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=H.style.transition=''}}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
  // picker
