@@ -78,9 +78,11 @@ html.back header .hcta{opacity:0}
 header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0;width:max-content}html.inct header nav{flex:none}}
 @media(max-width:760px){html.inct header .hcta{margin-left:0}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
-.bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 4px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
+.bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 8px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
 html.inct .bcta{opacity:1;pointer-events:auto}html.back .bcta{opacity:1}
 .bcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+@media(max-width:760px){.bcta{padding:0 var(--s2);letter-spacing:.04em}}
+.bcta .bdg{opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s cubic-bezier(.25,1.6,.5,1)}.bcta.land .bdg{opacity:1;transform:none}
 .bcta .bdg{position:absolute;z-index:2;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F1ECE3;color:#121212;font:var(--w-strong) 12px/16px var(--f-text);letter-spacing:0;pointer-events:none}
 .hcta{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:999px;background:var(--acc);color:#121212;text-decoration:none}
 
@@ -511,7 +513,7 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.65,0,.35,1)';let on=false,t=0,fly=null;
  const loop=()=>{if(!window.JMRING)return;if(B.classList.contains('rg-on'))JMRING.off(B);else JMRING.on(B);t=setTimeout(loop,B.classList.contains('rg-on')?1000:1800)};
  // Stop the loop and drop the thread at once, so it never draws or undraws while the pill is flying.
- const stop=()=>{clearTimeout(t);if(!window.JMRING)return;const g=B.querySelector('.rgl');if(g)g.style.transition='none';JMRING.off(B);if(g){void g.getBoundingClientRect();g.style.transition=''}};
+ const stop=()=>{clearTimeout(t);B.classList.remove('land');if(!window.JMRING)return;const g=B.querySelector('.rgl');if(g)g.style.transition='none';JMRING.off(B);if(g){void g.getBoundingClientRect();g.style.transition=''}};
  const d=(a,b)=>`translate(${a.left-b.left}px,${a.top-b.top}px)`;
  // The bar resizes to its content: apply the new state with no transitions, measure, then animate the width from the old size.
  const hd=document.querySelector('header');let ht=0;
@@ -519,7 +521,7 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
   const w1=hd.getBoundingClientRect().width,a=H.getBoundingClientRect();hd.style.width=w0+'px';void hd.offsetWidth;
   hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return a};
  const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
-  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on)t=setTimeout(loop,150)}};
+  if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([{transform:d(a,b)},{transform:'none'}],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on){B.classList.add('land');t=setTimeout(loop,150)}}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
   if(still){R.classList.remove('inct');return}
   R.classList.add('back');const a=morph(()=>R.classList.remove('inct'));
