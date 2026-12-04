@@ -53,6 +53,13 @@
   if (vv) { vv.addEventListener('resize', q); vv.addEventListener('scroll', q); addEventListener('scroll', q, { passive: true }); }
   fitVV();
 
+  // Al cambiar de pestaña, el título llama a volver (Jose eligió esta idea el 2026-12-04).
+  var T0 = document.title, TM = ['¿Hablamos?', 'El hilo sigue aquí'], tk = 0, ti;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { T0 = document.title; tk = 1; document.title = TM[0]; ti = setInterval(function () { document.title = TM[tk++ % 2]; }, 1500); }
+    else { clearInterval(ti); document.title = T0; }
+  });
+
   // ?dbg: on-screen readout to diagnose iOS viewport issues on a real phone.
   if (/[?&]dbg/.test(location.search)) {
     var P = document.createElement('pre');
