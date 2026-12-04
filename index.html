@@ -78,6 +78,7 @@ html.back header .hcta{opacity:0}
 header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0;width:max-content}html.inct header nav{flex:none}}
 @media(max-width:760px){html.inct header .hcta{margin-left:0}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
+header.pin{left:0!important;right:auto!important;margin:0!important;justify-content:flex-start!important;max-width:none!important}header.pin nav{flex:none!important}
 .bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 8px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);justify-content:center;white-space:nowrap;border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
 html.inct .bcta{opacity:1;pointer-events:auto}html.back .bcta{opacity:1}
 .bcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -516,16 +517,25 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  const stop=()=>{clearTimeout(t);B.classList.remove('land');if(!window.JMRING)return;const g=B.querySelector('.rgl');if(g)g.style.transition='none';JMRING.off(B);if(g){void g.getBoundingClientRect();g.style.transition=''}};
  // Flight keyframes: the pill keeps its bar size at the bar end and grows to its own size on the way (anchored bottom right).
  const K=(a,b)=>({translate:`${a.right-b.right}px ${a.bottom-b.bottom}px`,width:a.width+'px',height:a.height+'px',minHeight:a.height+'px'}),N=b=>({translate:'0px 0px',width:b.width+'px',height:b.height+'px',minHeight:b.height+'px'});
- // The bar resizes to its content: apply the new state with no transitions, measure, then animate the width from the old size.
- const hd=document.querySelector('header');let ht=0;
- const morph=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
+ const hd=document.querySelector('header'),nav=hd.querySelector('nav'),logo=document.getElementById('logo');let ht=0,ha=null,na=null;
+ // Desktop: the bar is max-content and centred, so animating its width is enough.
+ const morphD=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
   const w1=hd.getBoundingClientRect().width,a=H.getBoundingClientRect();hd.style.width=w0+'px';void hd.offsetWidth;
-  hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return a};
+  hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return {a,dur:600}};
+ // Mobile: the full-width bar re-lays its content, so pin it and animate its edges and the nav position together, from where they were to where they end.
+ const geo=()=>{const h=hd.getBoundingClientRect(),k=[...nav.children].filter(x=>x.offsetWidth).map(x=>x.getBoundingClientRect());return {L:h.left,R:h.right,N:Math.min(...k.map(x=>x.left))}};
+ const morphM=fn=>{[ha,na].forEach(x=>x&&x.cancel());hd.classList.remove('pin');
+  const A=geo();hd.style.transition='none';H.style.transition='none';fn();const Z=geo(),a=H.getBoundingClientRect();
+  hd.classList.add('pin');void hd.offsetWidth;const off=nav.getBoundingClientRect().left-hd.getBoundingClientRect().left;H.style.transition='';
+  const f=s=>({translate:`${s.L}px 0`,width:`${s.R-s.L}px`}),g=s=>({translate:`${(s.N-s.L)-off}px 0`});
+  ha=hd.animate([f(A),f(Z)],{duration:600,easing:E,fill:'both'});na=nav.animate([g(A),g(Z)],{duration:600,easing:E,fill:'both'});
+  ha.onfinish=()=>{hd.classList.remove('pin');ha.cancel();na.cancel();hd.style.transition='';ha=na=null};return {a,dur:600}};
+ const morph=fn=>matchMedia('(max-width:760px)').matches?morphM(fn):morphD(fn);
  const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
   if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([K(a,b),N(b)],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on){B.classList.add('land');t=setTimeout(loop,150)}}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
   if(still){R.classList.remove('inct');return}
-  R.classList.add('back');const a=morph(()=>R.classList.remove('inct'));
+  R.classList.add('back');const a=morph(()=>R.classList.remove('inct')).a;
   const b=B.getBoundingClientRect();fly=B.animate([N(b),K(a,b)],{duration:600,easing:E});
   fly.onfinish=()=>{fly=null;if(!on){B.style.transition=H.style.transition='none';R.classList.remove('back');void B.offsetWidth;B.style.transition=H.style.transition=''}}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting===on)return;on=e.isIntersecting;on?down():up()}),{threshold:.4}).observe(C);
