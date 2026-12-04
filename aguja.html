@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prueba: cursor aguja</title>
+<style>html,body{margin:0;height:100%;background:#121212;font:600 13px/1 Manrope,system-ui,sans-serif;color:#F1ECE3}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;padding:8px;background:#121212;border-radius:999px;box-shadow:0 8px 32px -12px rgb(0 0 0/.6)}
+button{height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+button[aria-pressed=true]{background:#FF2D20;color:#121212}</style></head>
+<body><iframe id="f" title="Portfolio"></iframe>
+<nav aria-label="Versiones"><button data-v="1">1 Estela</button><button data-v="2">2 Hilo colgando</button><button data-v="3">3 Puntadas</button><button data-v="4">4 Hilo largo</button></nav>
+<script>const f=document.getElementById('f'),B=[...document.querySelectorAll('nav button')];function go(v){f.src='index.html?aguja='+v;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}B.forEach(b=>b.onclick=()=>go(b.dataset.v));go(1)</script>
+</body></html>
