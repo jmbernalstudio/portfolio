@@ -75,10 +75,9 @@ header nav a{text-decoration:none;white-space:nowrap}
 header .hcta{transition:opacity .3s,max-width .5s cubic-bezier(.25,1,.5,1),padding .5s cubic-bezier(.25,1,.5,1),margin .5s cubic-bezier(.25,1,.5,1);max-width:240px;overflow:hidden;white-space:nowrap}
 html.inct header .hcta{opacity:0;max-width:0;padding-left:0;padding-right:0;margin-left:calc(-1 * var(--s4));pointer-events:none}
 html.back header .hcta{opacity:0}
-header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}@media(max-width:760px){html.inct header{padding-right:0;width:max-content}html.inct header nav{flex:none}}
-@media(max-width:760px){html.inct header .hcta{margin-left:0}}
+header{transition:padding .5s cubic-bezier(.25,1,.5,1)}html.inct header{padding-right:var(--s3)}
+@media(max-width:760px){html.inct header .hcta{margin-left:calc(-1 * var(--s2))}html.inct header{padding-right:var(--s1)}}@media(max-width:400px){html.inct header{padding-right:var(--s2)}}
 html.inct .wfk.show,html.back .wfk.show{opacity:0;transform:translateY(24px);pointer-events:none}
-header.pin{left:0!important;right:auto!important;margin:0!important;justify-content:flex-start!important;max-width:none!important}header.pin nav{flex:none!important}
 .bcta{position:fixed;right:var(--s2);bottom:calc(var(--s2) + 8px + env(safe-area-inset-bottom,0px));z-index:86;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);justify-content:center;white-space:nowrap;border-radius:999px;background:var(--acc);color:#121212;text-decoration:none;font:var(--w-strong) var(--t6)/var(--l6) var(--f-text);letter-spacing:var(--lab-track);text-transform:uppercase;opacity:0;pointer-events:none}
 html.inct .bcta{opacity:1;pointer-events:auto}html.back .bcta{opacity:1}
 .bcta:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -202,7 +201,7 @@ html .cv-meta dd{font-weight:var(--w-strong)}
  .pj h2{margin-top:var(--s6)}.pj .f0{width:58vw;left:4vw;top:50%}.pj .f1{width:38vw;right:4vw;top:64%}.pj .f2{width:30vw;right:30vw;top:76%}
  .map .nd{width:96px}.map .nd b{font-size:var(--t6);line-height:var(--l6)}.map .nd .m{display:none}
  .ab .more{grid-template-columns:1fr;gap:var(--s4)}.job button{grid-template-columns:88px 1fr 40px}.job .bd>div{padding-left:0}}
-@media(max-width:760px){header{left:var(--s2);right:var(--s2);width:auto;max-width:none;justify-content:space-between}header nav{flex:1;justify-content:center}}
+
 @media(max-width:760px){header nav{gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}}
 @media(max-width:399px){header nav a[href="#sobre-mi"],header .sep{display:none}}
 @media(max-width:400px){header{gap:var(--s1);padding-left:var(--s2)}header nav{gap:0}header nav a{padding:0 var(--s1)}header .m{letter-spacing:.04em}.hcta{padding:0 var(--s2)}.acts6{flex-wrap:wrap}}
@@ -522,15 +521,7 @@ if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.
  const morphD=fn=>{const w0=hd.getBoundingClientRect().width;clearTimeout(ht);hd.style.width='';hd.style.transition='none';H.style.transition='none';fn();
   const w1=hd.getBoundingClientRect().width,a=H.getBoundingClientRect();hd.style.width=w0+'px';void hd.offsetWidth;
   hd.style.transition='width .6s '+E;H.style.transition='';hd.style.width=w1+'px';ht=setTimeout(()=>{hd.style.width='';hd.style.transition=''},650);return {a,dur:600}};
- // Mobile: the full-width bar re-lays its content, so pin it and animate its edges and the nav position together, from where they were to where they end.
- const geo=()=>{const h=hd.getBoundingClientRect(),k=[...nav.children].filter(x=>x.offsetWidth).map(x=>x.getBoundingClientRect());return {L:h.left,R:h.right,N:Math.min(...k.map(x=>x.left))}};
- const morphM=fn=>{[ha,na].forEach(x=>x&&x.cancel());hd.classList.remove('pin');
-  const A=geo();hd.style.transition='none';H.style.transition='none';fn();const Z=geo(),a=H.getBoundingClientRect();
-  hd.classList.add('pin');void hd.offsetWidth;const off=nav.getBoundingClientRect().left-hd.getBoundingClientRect().left;H.style.transition='';
-  const f=s=>({translate:`${s.L}px 0`,width:`${s.R-s.L}px`}),g=s=>({translate:`${(s.N-s.L)-off}px 0`});
-  ha=hd.animate([f(A),f(Z)],{duration:600,easing:E,fill:'both'});na=nav.animate([g(A),g(Z)],{duration:600,easing:E,fill:'both'});
-  ha.onfinish=()=>{hd.classList.remove('pin');ha.cancel();na.cancel();hd.style.transition='';ha=na=null};return {a,dur:600}};
- const morph=fn=>matchMedia('(max-width:760px)').matches?morphM(fn):morphD(fn);
+ const morph=morphD;
  const down=()=>{stop();fly&&fly.cancel();R.classList.remove('back');const a=H.getBoundingClientRect();if(still)R.classList.add('inct');else morph(()=>R.classList.add('inct'));B.removeAttribute('aria-hidden');B.tabIndex=0;
   if(still){loop();return}const b=B.getBoundingClientRect();fly=B.animate([K(a,b),N(b)],{duration:700,easing:E});fly.onfinish=()=>{fly=null;if(on){B.classList.add('land');t=setTimeout(loop,150)}}};
  const up=()=>{stop();fly&&fly.cancel();B.setAttribute('aria-hidden','true');B.tabIndex=-1;
