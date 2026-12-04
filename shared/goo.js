@@ -1,6 +1,7 @@
 // Cápsula líquida: el rojo de la foto de la portada se vuelve líquido y sigue al dedo o al ratón (elegido por Jose el 2026-12-04).
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Solo en escritorio (con ratón): en el móvil no se usa (Jose, 2026-12-04).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var D = document;
   function start() {
     var hero = D.getElementById('hero'), cap = hero && hero.querySelector('.face6'); if (!cap) return;
