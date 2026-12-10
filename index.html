@@ -283,7 +283,7 @@ body>section:not(.hero){z-index:1}
 <p class="toast m" role="status" aria-live="polite"></p><button class="wfk m" type="button" aria-pressed="false"><span class="k" aria-hidden="true"><kbd>J</kbd><kbd>M</kbd></span><span class="tx"><span class="k">Escribe JM o pulsa aquí</span><span class="t">Toca para ver el boceto</span></span></button>
 
 <section class="hero cream" id="hero"><h1 class="sr">José María Bernal, UX/UI Designer de Sevilla, en remoto o híbrido</h1>
-<div class="hin"><p class="s6" aria-hidden="true">Mi nombre es José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
+<div class="hin"><p class="s6" aria-hidden="true">Mi nombre es José <span class="nw">María <span class="face6"><img src="img/jose-cut-bw.webp?v=2" alt=""></span></span> y diseño <span class="slot"><span><span class="sl">interfaces.</span><span class="sl">productos.</span><span class="sl">prototipos.</span><span class="sl">componentes.</span></span></span></p>
 <div class="row6"><ul class="facts6 m"><li>UX/UI y Frontend</li><li>Sevilla, remoto o híbrido</li></ul><div class="acts6 m"><a class="b1" href="#proyectos">Ver proyectos destacados</a><a class="b2" href="#contacto">Contacto</a></div></div></div></section>
 <div class="hsp" aria-hidden="true"></div>
 
@@ -470,7 +470,7 @@ build();frame();
 
 // hero zoom: work out the start and end frames once; the browser runs the animation from the scroll position
 if(!still){const hero=document.getElementById('hero'),face=hero.querySelector('.face6');
- const ov=document.createElement('div');ov.className='fz';ov.setAttribute('aria-hidden','true');ov.innerHTML='<img src="img/jose-cut-bw.webp" alt="" width="900" height="1250" decoding="async">';hero.appendChild(ov);
+ const ov=document.createElement('div');ov.className='fz';ov.setAttribute('aria-hidden','true');ov.innerHTML='<img src="img/jose-cut-bw.webp?v=2" alt="" width="900" height="1250" decoding="async">';hero.appendChild(ov);
  const geo=()=>{const W=hero.clientWidth,H=ov.clientHeight,h0=hero.getBoundingClientRect(),fr=face.getBoundingClientRect(),x0=fr.left-h0.left,y0=fr.top-h0.top,w0=fr.width,hh=fr.height;if(!w0)return;
   const s1=Math.min(H/900,W/560),iw=900*s1,ih=1250*s1,il=(W-iw)/2,it=H-1020*s1,s0=w0/900;
   const st=ov.style;st.setProperty('--c0',`${y0}px ${W-x0-w0}px ${H-y0-hh}px ${x0}px round ${hh/2}px`);
