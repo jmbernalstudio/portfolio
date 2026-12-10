@@ -1,31 +1,62 @@
-// Cápsula líquida: el rojo de la foto de la portada se vuelve líquido y sigue al dedo o al ratón (elegido por Jose el 2026-12-04).
+// Gota libre (elegida por Jose el 2026-12-10): la gota roja sigue al ratón por toda la portada.
+// Cerca de la cápsula de la foto se pega a ella; si tiras lo bastante, se despega.
 (function () {
-  // Solo en escritorio (con ratón): en el móvil no se usa (Jose, 2026-12-04).
+  // Solo en escritorio (con ratón), como la cápsula líquida original.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var D = document;
   function start() {
-    var hero = D.getElementById('hero'), cap = hero && hero.querySelector('.face6'); if (!cap) return;
+    var hero = D.getElementById('hero'), cap = hero && hero.querySelector('.face6'), slot = hero && hero.querySelector('.slot'); if (!cap) return;
     var css = D.createElement('style');
-    css.textContent = '#hero .hin{position:relative;z-index:2}.goo{position:absolute;inset:0;z-index:1;pointer-events:none;filter:url(#goo);overflow:hidden}.goo i{position:absolute;left:0;top:0;border-radius:50%;background:var(--acc,#FF2D20);will-change:transform}';
+    css.textContent = '#hero .hin{position:relative;z-index:2}.goo{position:absolute;inset:0;z-index:1;pointer-events:none;filter:url(#goo);overflow:hidden}.goo i{position:absolute;left:0;top:0;border-radius:50%;background:var(--acc,#FF2D20);will-change:transform}' +
+      // when the drop passes behind the red word, the word turns ink so it never disappears
+      '#hero .slot{transition:color .25s}#hero .slot.under{color:var(--ink,#121212)}';
     D.head.appendChild(css);
     D.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter></svg>');
     var g = D.createElement('div'); g.className = 'goo'; g.setAttribute('aria-hidden', 'true'); hero.appendChild(g);
-    var B = [], anchor = D.createElement('i'); g.appendChild(anchor);
-    for (var i = 0; i < 7; i++) { var b = D.createElement('i'); g.appendChild(b); B.push({ e: b, k: 1.5 - i * .13, s: 0, x: -999, y: -999 }); }
-    var P = { x: 0, y: 0, t: -1e9 };
-    function set(x, y) { P.x = x; P.y = y; P.t = performance.now(); }
-    addEventListener('pointermove', function (e) { set(e.clientX, e.clientY); }, { passive: true });
-    addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) set(t.clientX, t.clientY); }, { passive: true });
-    var on = true, raf = 0;
+    var anchor = D.createElement('i'); g.appendChild(anchor);
+    // one main drop and a short tail that trails behind it
+    var B = [], K = [1.15, .8, .6, .45];
+    K.forEach(function (k, i) { var e = D.createElement('i'); g.appendChild(e); B.push({ e: e, k: k, s: 0, x: NaN, y: NaN, vx: 0, vy: 0 }); });
+    var P = { x: 0, y: 0, t: -1e9, inside: false }, stuck = true;
+    addEventListener('pointermove', function (e) { P.x = e.clientX; P.y = e.clientY; P.t = performance.now(); }, { passive: true });
+    hero.addEventListener('pointerenter', function () { P.inside = true; });
+    hero.addEventListener('pointerleave', function () { P.inside = false; });
+    var on = true, raf = 0, slotR = null, lastUnder = false;
     new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(f); }).observe(hero);
     function f(now) {
       raf = 0; if (!on) return;
-      var hr = hero.getBoundingClientRect(), fr = cap.getBoundingClientRect(), ax = fr.left + fr.width / 2 - hr.left, ay = fr.top + fr.height / 2 - hr.top;
-      anchor.style.cssText = 'width:' + fr.width + 'px;height:' + fr.height + 'px;border-radius:999px;transform:translate(' + (ax - fr.width / 2) + 'px,' + (ay - fr.height / 2) + 'px)';
-      // Se queda en la línea de la cápsula: así nunca tapa la palabra roja de abajo.
-      var idle = now - P.t > 2500, H = fr.height, tx = idle ? ax + Math.sin(now / 900) * fr.width * 1.2 : P.x - hr.left, ty = idle ? ay + Math.cos(now / 1300) * H * .25 : P.y - hr.top;
-      tx = Math.max(H, Math.min(hr.width - H, tx)); ty = Math.max(ay - H * .35, Math.min(ay + H * .35, ty));
-      B.forEach(function (b, i) { var s = Math.round(H * b.k); if (s !== b.s) { b.s = s; b.e.style.width = b.e.style.height = s + 'px'; } if (b.x < -900) { b.x = ax; b.y = ay; } var k = .16 - i * .018; b.x += (tx - b.x) * k; b.y += (ty - b.y) * k; b.e.style.transform = 'translate(' + (b.x - b.s / 2) + 'px,' + (b.y - b.s / 2) + 'px)'; });
+      var hr = hero.getBoundingClientRect(), fr = cap.getBoundingClientRect();
+      var ax = fr.left + fr.width / 2 - hr.left, ay = fr.top + fr.height / 2 - hr.top, H = fr.height, W = fr.width;
+      anchor.style.cssText = 'width:' + W + 'px;height:' + H + 'px;border-radius:999px;transform:translate(' + (ax - W / 2) + 'px,' + (ay - H / 2) + 'px)';
+      var px = P.x - hr.left, py = P.y - hr.top, active = P.inside && now - P.t < 4000;
+      // distance from the pointer to the capsule, measured in capsule widths
+      var dx = px - ax, dy = py - ay, d = Math.hypot(dx / (W / 2), dy / (H / 2));
+      if (!active) stuck = true;
+      else if (stuck && d > 4.2) stuck = false;      // pulled far enough: it comes off
+      else if (!stuck && d < 1.6) stuck = true;      // close enough: it sticks
+      var tx, ty;
+      if (stuck) {
+        // stuck: it leans towards the pointer and stretches the neck, but stays on the capsule
+        var pull = active ? Math.min(1, d / 4.2) : 0;
+        tx = ax + dx * .45 * pull; ty = ay + dy * .45 * pull;
+      } else { tx = px; ty = py; }
+      tx = Math.max(H * .6, Math.min(hr.width - H * .6, tx)); ty = Math.max(H * .6, Math.min(hr.height - H * .6, ty));
+      var bx = 0, by = 0, bs = 0;
+      B.forEach(function (b, i) {
+        var s = Math.round(H * b.k); if (s !== b.s) { b.s = s; b.e.style.width = b.e.style.height = s + 'px'; }
+        if (isNaN(b.x)) { b.x = ax; b.y = ay; }
+        // spring: the main drop is quick, the tail lags behind it
+        var gx = i ? B[i - 1].x : tx, gy = i ? B[i - 1].y : ty, k = i ? .2 : .1, damp = i ? .62 : .74;
+        b.vx = (b.vx + (gx - b.x) * k) * damp; b.vy = (b.vy + (gy - b.y) * k) * damp;
+        b.x += b.vx; b.y += b.vy;
+        b.e.style.transform = 'translate(' + (b.x - b.s / 2) + 'px,' + (b.y - b.s / 2) + 'px)';
+        if (!i) { bx = b.x; by = b.y; bs = b.s; }
+      });
+      if (slot) {
+        var sr = slot.getBoundingClientRect(), r = bs / 2, cx = bx + hr.left, cy = by + hr.top;
+        var under = cx + r > sr.left && cx - r < sr.right && cy + r > sr.top && cy - r < sr.bottom;
+        if (under !== lastUnder) { lastUnder = under; slot.classList.toggle('under', under); }
+      }
       raf = requestAnimationFrame(f);
     }
     raf = requestAnimationFrame(f);
